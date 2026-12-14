@@ -1,0 +1,53 @@
+{
+  "industries": [
+    {
+      "id": "space",
+      "name": "宇宙・科学",
+      "description": "宇宙機関や科学コミュニケーションに関わる活動",
+      "parentId": null,
+      "order": 1
+    },
+    {
+      "id": "idol-anime",
+      "name": "アイドル・アニメ",
+      "description": "アイドルプロジェクトやアニメ作品との連携",
+      "parentId": null,
+      "order": 2
+    },
+    {
+      "id": "game",
+      "name": "ゲーム",
+      "description": "ゲームタイトル・eスポーツ関連の発信",
+      "parentId": null,
+      "order": 3
+    },
+    {
+      "id": "corporate",
+      "name": "企業公式",
+      "description": "企業の公式キャラクターやブランド発信",
+      "parentId": null,
+      "order": 4
+    },
+    {
+      "id": "local-gov",
+      "name": "地方自治体",
+      "description": "自治体や地域振興に関わるVライバー",
+      "parentId": null,
+      "order": 5
+    },
+    {
+      "id": "education",
+      "name": "教育",
+      "description": "学習・啓発・教育コンテンツの発信",
+      "parentId": null,
+      "order": 6
+    },
+    {
+      "id": "sports",
+      "name": "スポーツ",
+      "description": "スポーツチームや競技の盛り上げ",
+      "parentId": null,
+      "order": 7
+    }
+  ]
+}

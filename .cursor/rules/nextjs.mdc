@@ -1,0 +1,17 @@
+---
+description: Next.js / TypeScript 実装ルール
+globs:
+  - "**/*.{ts,tsx,js,jsx}"
+  - "**/package.json"
+  - "**/next.config.*"
+alwaysApply: false
+---
+
+# nextjs
+
+- App Router（`app/`）を使う。
+- TypeScript の型を明示し、`any` は避ける。
+- コンポーネントは小さく分割し、データ取得と表示を分ける。
+- クライアント交互作用が必要な箇所だけ `'use client'` を付ける。
+- スタイリングは CSS Modules またはグローバル CSS 変数を優先する。
+- 環境変数は `NEXT_PUBLIC_` 以外をクライアントに晒さない（本プロジェクトでは原則未使用）。
