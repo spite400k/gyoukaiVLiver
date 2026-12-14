@@ -28,11 +28,12 @@ npm run build
 - 業界: `data/industries.json`
 - Vライバー（シード）: `data/vlivers.json`
 - ユーザー投稿（ローカル開発）: `.data/submissions.jsonl`（gitignore）
+- 公開ホストの投稿: Postgres（`cursor-app.json` + `migrations/`）
 
 `geo` フィールドは地理マップ拡張用です（MVP では `null`）。
 
 承認済みの投稿はシードと同じ形式へ変換され、一覧にマージされます。詳細は [docs/submissions.md](docs/submissions.md) を参照してください。
 
-## 本番公開前の注意
+## 本番公開
 
-Vercel 等のサーバレス環境ではローカル JSONL は永続しません。**Postgres 等の永続 DB へストレージ実装を差し替える必要があります。** 認証用環境変数の設定やレート制限の強化についても同ドキュメントにまとめています。
+Cursor Apps 公開時は Postgres が自動で用意されます。管理画面用の `ADMIN_PASSWORD` は App Secrets で設定してください。詳細は [docs/submissions.md](docs/submissions.md) を参照してください。

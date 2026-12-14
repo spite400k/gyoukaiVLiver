@@ -1,11 +1,13 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { safeEqualString, verifyAdminPassword } from "./password";
 import { createSessionToken, verifySessionToken } from "./session";
+import { resetSessionSecretCache } from "./session-secret";
 
 const ORIGINAL_ENV = { ...process.env };
 
 afterEach(() => {
   process.env = { ...ORIGINAL_ENV };
+  resetSessionSecretCache();
 });
 
 describe("safeEqualString", () => {
@@ -30,19 +32,19 @@ describe("verifyAdminPassword", () => {
 });
 
 describe("session token", () => {
-  it("creates and verifies a signed token", () => {
+  it("creates and verifies a signed token", async () => {
     process.env.ADMIN_PASSWORD = "pw";
     process.env.ADMIN_SESSION_SECRET = "session-secret";
-    const token = createSessionToken();
+    const token = await createSessionToken();
     expect(token).toBeTruthy();
-    expect(verifySessionToken(token)).toBe(true);
-    expect(verifySessionToken(`${token}x`)).toBe(false);
-    expect(verifySessionToken(undefined)).toBe(false);
+    expect(await verifySessionToken(token)).toBe(true);
+    expect(await verifySessionToken(`${token}x`)).toBe(false);
+    expect(await verifySessionToken(undefined)).toBe(false);
   });
 
-  it("rejects expired tokens", () => {
+  it("rejects expired tokens", async () => {
     process.env.ADMIN_SESSION_SECRET = "session-secret";
-    const token = createSessionToken(Date.now() - 1000 * 60 * 60 * 13);
-    expect(verifySessionToken(token)).toBe(false);
+    const token = await createSessionToken(Date.now() - 1000 * 60 * 60 * 13);
+    expect(await verifySessionToken(token)).toBe(false);
   });
 });
