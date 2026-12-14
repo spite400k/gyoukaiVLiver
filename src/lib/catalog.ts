@@ -16,8 +16,36 @@ export function getIndustries(): Industry[] {
   return [...industriesData.industries].sort((a, b) => a.order - b.order);
 }
 
-export function getVLivers(): VLiver[] {
+/** シード JSON のみ（テスト・バリデーション用） */
+export function getSeedVLivers(): VLiver[] {
   return [...vliversData.vlivers];
+}
+
+/** 互換エイリアス。シードのみを返す。 */
+export function getVLivers(): VLiver[] {
+  return getSeedVLivers();
+}
+
+/**
+ * シードと承認済み投稿をマージする。
+ * 同じ xHandle（大小無視）はシードを優先し、承認側を落とす。
+ */
+export function mergeCatalogVLivers(
+  seed: VLiver[],
+  approved: VLiver[],
+): VLiver[] {
+  const handles = new Set(seed.map((item) => item.xHandle.toLowerCase()));
+  const ids = new Set(seed.map((item) => item.id));
+  const extras = approved.filter((item) => {
+    if (handles.has(item.xHandle.toLowerCase())) {
+      return false;
+    }
+    if (ids.has(item.id)) {
+      return false;
+    }
+    return true;
+  });
+  return [...seed, ...extras];
 }
 
 export function getIndustryById(
