@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { IBM_Plex_Sans_JP, Zen_Maru_Gothic } from "next/font/google";
 import "./globals.css";
 
@@ -33,6 +34,7 @@ export default function RootLayout({
     <html lang="ja">
       <body className={`${bodyFont.variable} ${displayFont.variable}`}>
         {children}
+        <Analytics />
       </body>
     </html>
   );
