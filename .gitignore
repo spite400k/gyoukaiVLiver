@@ -32,6 +32,10 @@ yarn-error.log*
 .env*
 !.env.example
 
+# local submission / approved storage (JSONL etc.)
+.data/
+.tmp-data/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

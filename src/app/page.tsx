@@ -1,9 +1,11 @@
+import Link from "next/link";
 import { CatalogExplorer } from "@/components/CatalogExplorer";
-import { getIndustries, getVLivers } from "@/lib/catalog";
+import { loadCatalog } from "@/lib/catalog-loader";
 
-export default function HomePage() {
-  const industries = getIndustries();
-  const vlivers = getVLivers();
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const { industries, vlivers } = await loadCatalog();
 
   return (
     <main className="page-shell">
@@ -19,13 +21,16 @@ export default function HomePage() {
           <a className="button button-ghost" href="#catalog">
             検索する
           </a>
+          <Link className="button button-ghost" href="/submit">
+            掲載を提案する
+          </Link>
         </div>
       </header>
 
       <CatalogExplorer industries={industries} vlivers={vlivers} />
 
       <footer className="site-footer">
-        データは JSON シードで管理しています。掲載情報は公開情報の範囲にとどめ、不確かな内容は含めていません。
+        データは JSON シードと承認済み投稿で管理しています。掲載情報は公開情報の範囲にとどめ、不確かな内容は含めていません。
         地理マップは後日拡張予定です。
       </footer>
     </main>
