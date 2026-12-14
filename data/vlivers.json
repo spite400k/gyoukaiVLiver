@@ -1,0 +1,82 @@
+{
+  "vlivers": [
+    {
+      "id": "clearusui",
+      "name": "宇推くりあ",
+      "nameReading": "うすい くりあ",
+      "xHandle": "clearusui",
+      "xUrl": "https://x.com/clearusui",
+      "industryIds": ["space", "idol-anime"],
+      "collaborators": ["Liella!", "JAXA"],
+      "tags": ["Liella!", "JAXA", "宇宙", "アイドル"],
+      "platforms": ["x", "youtube"],
+      "summary": "Liella! と JAXA のコラボに関わるVTuber。Xアカウント @clearusui。",
+      "geo": null
+    },
+    {
+      "id": "sample-corp-guide",
+      "name": "公式ガイドちゃん",
+      "nameReading": "こうしき がいどちゃん",
+      "xHandle": "sample_corp_guide",
+      "xUrl": "https://x.com/",
+      "industryIds": ["corporate"],
+      "collaborators": ["サンプル株式会社"],
+      "tags": ["企業公式", "カスタマーサポート", "サンプル"],
+      "platforms": ["x", "youtube"],
+      "summary": "企業公式の案内役として公開情報を伝える架空のシード例。",
+      "geo": null
+    },
+    {
+      "id": "sample-city-voice",
+      "name": "みやこボイス",
+      "nameReading": "みやこ ぼいす",
+      "xHandle": "sample_city_voice",
+      "xUrl": "https://x.com/",
+      "industryIds": ["local-gov"],
+      "collaborators": ["サンプル市"],
+      "tags": ["地方自治体", "観光", "サンプル"],
+      "platforms": ["x"],
+      "summary": "自治体の観光・暮らし情報を発信する架空のシード例。",
+      "geo": null
+    },
+    {
+      "id": "sample-edu-sensei",
+      "name": "まなび先生",
+      "nameReading": "まなび せんせい",
+      "xHandle": "sample_edu_sensei",
+      "xUrl": "https://x.com/",
+      "industryIds": ["education"],
+      "collaborators": ["サンプル教育プロジェクト"],
+      "tags": ["教育", "学習", "サンプル"],
+      "platforms": ["x", "youtube"],
+      "summary": "学習コンテンツを届ける架空のシード例。",
+      "geo": null
+    },
+    {
+      "id": "sample-game-caster",
+      "name": "プレイキャスター零",
+      "nameReading": "ぷれいきゃすたー れい",
+      "xHandle": "sample_game_caster",
+      "xUrl": "https://x.com/",
+      "industryIds": ["game"],
+      "collaborators": ["サンプルゲームズ"],
+      "tags": ["ゲーム", "実況", "サンプル"],
+      "platforms": ["x", "twitch", "youtube"],
+      "summary": "ゲーム実況・大会盛り上げを想定した架空のシード例。",
+      "geo": null
+    },
+    {
+      "id": "sample-sports-cheer",
+      "name": "スタジアム彩",
+      "nameReading": "すたじあむ あや",
+      "xHandle": "sample_sports_cheer",
+      "xUrl": "https://x.com/",
+      "industryIds": ["sports"],
+      "collaborators": ["サンプルFC"],
+      "tags": ["スポーツ", "応援", "サンプル"],
+      "platforms": ["x", "youtube"],
+      "summary": "スポーツチームの応援・試合情報を想定した架空のシード例。",
+      "geo": null
+    }
+  ]
+}
