@@ -1,5 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
+import { resolveSessionSecret } from "./session-secret";
 
 export const ADMIN_SESSION_COOKIE = "admin_session";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 12; // 12 hours
@@ -8,16 +9,6 @@ type SessionPayload = {
   exp: number;
   nonce: string;
 };
-
-function getSessionSecret(): string | null {
-  const explicit = process.env.ADMIN_SESSION_SECRET?.trim();
-  if (explicit) {
-    return explicit;
-  }
-  // 開発時のフォールバック。本番では ADMIN_SESSION_SECRET を必ず設定すること。
-  const password = process.env.ADMIN_PASSWORD?.trim();
-  return password ? `derived:${password}` : null;
-}
 
 function sign(value: string, secret: string): string {
   return createHmac("sha256", secret).update(value).digest("base64url");
@@ -44,8 +35,10 @@ function decodePayload(raw: string): SessionPayload | null {
   }
 }
 
-export function createSessionToken(now = Date.now()): string | null {
-  const secret = getSessionSecret();
+export async function createSessionToken(
+  now = Date.now(),
+): Promise<string | null> {
+  const secret = await resolveSessionSecret();
   if (!secret) {
     return null;
   }
@@ -58,14 +51,14 @@ export function createSessionToken(now = Date.now()): string | null {
   return `${body}.${signature}`;
 }
 
-export function verifySessionToken(
+export async function verifySessionToken(
   token: string | undefined | null,
   now = Date.now(),
-): boolean {
+): Promise<boolean> {
   if (!token) {
     return false;
   }
-  const secret = getSessionSecret();
+  const secret = await resolveSessionSecret();
   if (!secret) {
     return false;
   }
@@ -87,7 +80,7 @@ export function verifySessionToken(
 }
 
 export async function setAdminSessionCookie(): Promise<boolean> {
-  const token = createSessionToken();
+  const token = await createSessionToken();
   if (!token) {
     return false;
   }

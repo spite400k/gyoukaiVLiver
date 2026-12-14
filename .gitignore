@@ -36,6 +36,9 @@ yarn-error.log*
 .data/
 .tmp-data/
 
+# local PGlite data (apps-database)
+.pglite/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
