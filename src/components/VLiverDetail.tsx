@@ -63,6 +63,20 @@ export function VLiverDetail({ vliver, industryLabels }: VLiverDetailProps) {
           Xで見る (@{vliver.xHandle})
         </a>
       </div>
+      {vliver.sources && vliver.sources.length > 0 ? (
+        <div>
+          <strong>出典</strong>
+          <ul style={{ marginTop: "0.45rem", paddingLeft: "1.2rem" }}>
+            {vliver.sources.map((source) => (
+              <li key={source}>
+                <a href={source} target="_blank" rel="noopener noreferrer">
+                  {source}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       {vliver.geo ? (
         <p>地理情報: {vliver.geo.label ?? `${vliver.geo.lat}, ${vliver.geo.lng}`}</p>
       ) : (

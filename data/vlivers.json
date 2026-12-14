@@ -6,76 +6,1263 @@
       "nameReading": "うすい くりあ",
       "xHandle": "clearusui",
       "xUrl": "https://x.com/clearusui",
-      "industryIds": ["space", "idol-anime"],
-      "collaborators": ["Liella!", "JAXA"],
-      "tags": ["Liella!", "JAXA", "宇宙", "アイドル"],
-      "platforms": ["x", "youtube"],
-      "summary": "Liella! と JAXA のコラボに関わるVTuber。Xアカウント @clearusui。",
+      "industryIds": [
+        "space",
+        "idol-anime"
+      ],
+      "collaborators": [
+        "Liella!",
+        "JAXA"
+      ],
+      "tags": [
+        "Liella!",
+        "JAXA",
+        "宇宙",
+        "アイドル"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "ロケット工学アイドルVTuber。JAXAの打ち上げ中継解説やLiella!とのコラボなど、公開された宇宙関連企画に参加。",
+      "sources": [
+        "https://www.satnavi.jaxa.jp/ja/news/2024/05/16/9221/index.html",
+        "https://www.lovelive-anime.jp/news/01_5916.html",
+        "https://clearusui.com/"
+      ],
       "geo": null
     },
     {
-      "id": "sample-corp-guide",
-      "name": "公式ガイドちゃん",
-      "nameReading": "こうしき がいどちゃん",
-      "xHandle": "sample_corp_guide",
-      "xUrl": "https://x.com/",
-      "industryIds": ["corporate"],
-      "collaborators": ["サンプル株式会社"],
-      "tags": ["企業公式", "カスタマーサポート", "サンプル"],
-      "platforms": ["x", "youtube"],
-      "summary": "企業公式の案内役として公開情報を伝える架空のシード例。",
+      "id": "madoka-hoshimi",
+      "name": "星見まどか",
+      "nameReading": "ほしみ まどか",
+      "xHandle": "Madoka_Hoshimi",
+      "xUrl": "https://x.com/Madoka_Hoshimi",
+      "industryIds": [
+        "space",
+        "education"
+      ],
+      "collaborators": [],
+      "tags": [
+        "惑星科学",
+        "宇宙",
+        "教育"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "惑星科学者VTuber。宇宙解説や教育・エンタメ連携の公開活動を行う。",
+      "sources": [
+        "https://www.atpress.ne.jp/news/431961",
+        "https://x.com/Madoka_Hoshimi"
+      ],
       "geo": null
     },
     {
-      "id": "sample-city-voice",
-      "name": "みやこボイス",
-      "nameReading": "みやこ ぼいす",
-      "xHandle": "sample_city_voice",
-      "xUrl": "https://x.com/",
-      "industryIds": ["local-gov"],
-      "collaborators": ["サンプル市"],
-      "tags": ["地方自治体", "観光", "サンプル"],
-      "platforms": ["x"],
-      "summary": "自治体の観光・暮らし情報を発信する架空のシード例。",
+      "id": "kizuna-ai",
+      "name": "キズナアイ",
+      "nameReading": "きずなあい",
+      "xHandle": "aichan_nel",
+      "xUrl": "https://x.com/aichan_nel",
+      "industryIds": [
+        "idol-anime"
+      ],
+      "collaborators": [],
+      "tags": [
+        "バーチャルタレント",
+        "音楽",
+        "アイドル"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "バーチャルYouTuberの先駆者として活動するバーチャルビーイング／アーティスト。公式サイトでSNSが案内されている。",
+      "sources": [
+        "https://kizunaai.com/news/others/1581/",
+        "https://prtimes.jp/main/html/rd/p/000000051.000056735.html"
+      ],
       "geo": null
     },
     {
-      "id": "sample-edu-sensei",
-      "name": "まなび先生",
-      "nameReading": "まなび せんせい",
-      "xHandle": "sample_edu_sensei",
-      "xUrl": "https://x.com/",
-      "industryIds": ["education"],
-      "collaborators": ["サンプル教育プロジェクト"],
-      "tags": ["教育", "学習", "サンプル"],
-      "platforms": ["x", "youtube"],
-      "summary": "学習コンテンツを届ける架空のシード例。",
+      "id": "tokino-sora",
+      "name": "ときのそら",
+      "nameReading": "ときの そら",
+      "xHandle": "tokino_sora",
+      "xUrl": "https://x.com/tokino_sora",
+      "industryIds": [
+        "idol-anime"
+      ],
+      "collaborators": [
+        "ホロライブ"
+      ],
+      "tags": [
+        "ホロライブ",
+        "アイドル",
+        "音楽"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "ホロライブ所属のバーチャルアイドル。公式ニュースでXアカウントが案内されている。",
+      "sources": [
+        "https://hololive.hololivepro.com/news/20220728-01-65/",
+        "https://hololive.hololivepro.com/talents/tokino-sora/"
+      ],
       "geo": null
     },
     {
-      "id": "sample-game-caster",
-      "name": "プレイキャスター零",
-      "nameReading": "ぷれいきゃすたー れい",
-      "xHandle": "sample_game_caster",
-      "xUrl": "https://x.com/",
-      "industryIds": ["game"],
-      "collaborators": ["サンプルゲームズ"],
-      "tags": ["ゲーム", "実況", "サンプル"],
-      "platforms": ["x", "twitch", "youtube"],
-      "summary": "ゲーム実況・大会盛り上げを想定した架空のシード例。",
+      "id": "sakura-miko",
+      "name": "さくらみこ",
+      "nameReading": "さくら みこ",
+      "xHandle": "sakuramiko35",
+      "xUrl": "https://x.com/sakuramiko35",
+      "industryIds": [
+        "idol-anime",
+        "game"
+      ],
+      "collaborators": [
+        "ホロライブ"
+      ],
+      "tags": [
+        "ホロライブ",
+        "アイドル",
+        "ゲーム"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "ホロライブ所属のVTuber。公式ニュースでXアカウントが案内されている。",
+      "sources": [
+        "https://hololive.hololivepro.com/news/20220523-01-39/",
+        "https://hololive.hololivepro.com/talents/sakuramiko/"
+      ],
       "geo": null
     },
     {
-      "id": "sample-sports-cheer",
-      "name": "スタジアム彩",
-      "nameReading": "すたじあむ あや",
-      "xHandle": "sample_sports_cheer",
-      "xUrl": "https://x.com/",
-      "industryIds": ["sports"],
-      "collaborators": ["サンプルFC"],
-      "tags": ["スポーツ", "応援", "サンプル"],
-      "platforms": ["x", "youtube"],
-      "summary": "スポーツチームの応援・試合情報を想定した架空のシード例。",
+      "id": "tojou-linca",
+      "name": "戸定梨香",
+      "nameReading": "とじょう りんか",
+      "xHandle": "Tojou_Linca",
+      "xUrl": "https://x.com/Tojou_Linca",
+      "industryIds": [
+        "local-gov",
+        "idol-anime"
+      ],
+      "collaborators": [],
+      "tags": [
+        "松戸",
+        "ご当地",
+        "アイドル"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "松戸市発の千葉県ご当地VTuber。プレスリリースで公式Xが案内されている。",
+      "sources": [
+        "https://prtimes.jp/main/html/rd/p/000000082.000038426.html"
+      ],
+      "geo": null
+    },
+    {
+      "id": "kaga-sumire",
+      "name": "花芽すみれ",
+      "nameReading": "かが すみれ",
+      "xHandle": "sumire_kaga",
+      "xUrl": "https://x.com/sumire_kaga",
+      "industryIds": [
+        "game"
+      ],
+      "collaborators": [
+        "ぶいすぽっ！"
+      ],
+      "tags": [
+        "ゲーム",
+        "eスポーツ",
+        "ぶいすぽっ！"
+      ],
+      "platforms": [
+        "x",
+        "youtube",
+        "twitch"
+      ],
+      "summary": "ぶいすぽっ！所属。ゲーム配信を中心に活動し、公式チャンネル説明でXが案内されている。",
+      "sources": [
+        "https://vspo.jp/",
+        "https://www.4gamer.net/games/999/G999905/20240801024/"
+      ],
+      "geo": null
+    },
+    {
+      "id": "kaga-nazuna",
+      "name": "花芽なずな",
+      "nameReading": "かが なずな",
+      "xHandle": "nazuna_kaga",
+      "xUrl": "https://x.com/nazuna_kaga",
+      "industryIds": [
+        "game"
+      ],
+      "collaborators": [
+        "ぶいすぽっ！"
+      ],
+      "tags": [
+        "ゲーム",
+        "eスポーツ",
+        "ぶいすぽっ！"
+      ],
+      "platforms": [
+        "x",
+        "youtube",
+        "twitch"
+      ],
+      "summary": "ぶいすぽっ！所属。FPSなどゲーム配信を行うメンバーとして公式サイトに掲載。",
+      "sources": [
+        "https://vspo.jp/",
+        "https://www.4gamer.net/games/999/G999905/20240801024/"
+      ],
+      "geo": null
+    },
+    {
+      "id": "kogara-toto",
+      "name": "小雀とと",
+      "nameReading": "こがら とと",
+      "xHandle": "toto_kogara",
+      "xUrl": "https://x.com/toto_kogara",
+      "industryIds": [
+        "game"
+      ],
+      "collaborators": [
+        "ぶいすぽっ！"
+      ],
+      "tags": [
+        "ゲーム",
+        "eスポーツ",
+        "ぶいすぽっ！"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "ぶいすぽっ！所属。ゲーム配信を行うメンバーとして公開情報で案内されている。",
+      "sources": [
+        "https://vspo.jp/"
+      ],
+      "geo": null
+    },
+    {
+      "id": "ichinose-uruha",
+      "name": "一ノ瀬うるは",
+      "nameReading": "いちのせ うるは",
+      "xHandle": "uruha_ichinose",
+      "xUrl": "https://x.com/uruha_ichinose",
+      "industryIds": [
+        "game"
+      ],
+      "collaborators": [
+        "ぶいすぽっ！"
+      ],
+      "tags": [
+        "ゲーム",
+        "eスポーツ",
+        "ぶいすぽっ！"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "ぶいすぽっ！所属。公式ストアの案内でXハンドルが明示されている。",
+      "sources": [
+        "https://vspo.jp/",
+        "https://store.vspo.jp/ja-cv/products/ichinoseuruha-ani6th"
+      ],
+      "geo": null
+    },
+    {
+      "id": "shirakami-fubuki",
+      "name": "白上フブキ",
+      "nameReading": "しらかみ ふぶき",
+      "xHandle": "shirakamifubuki",
+      "xUrl": "https://x.com/shirakamifubuki",
+      "industryIds": [
+        "game",
+        "idol-anime"
+      ],
+      "collaborators": [
+        "ホロライブ"
+      ],
+      "tags": [
+        "ゲーム",
+        "ホロライブゲーマーズ",
+        "アイドル"
+      ],
+      "platforms": [
+        "x",
+        "youtube",
+        "twitch"
+      ],
+      "summary": "ホロライブ所属。ホロライブゲーマーズとしても活動し、公式関連発表でXが案内されている。",
+      "sources": [
+        "https://hololive.hololivepro.com/talents/shirakami-fubuki/",
+        "https://prtimes.jp/main/html/rd/p/000000009.000142368.html"
+      ],
+      "geo": null
+    },
+    {
+      "id": "rohto-cocoro",
+      "name": "根羽清ココロ",
+      "nameReading": "ねばせい こころ",
+      "xHandle": "rohto_cocoro",
+      "xUrl": "https://x.com/rohto_cocoro",
+      "industryIds": [
+        "corporate"
+      ],
+      "collaborators": [
+        "ロート製薬"
+      ],
+      "tags": [
+        "企業公式",
+        "ロート製薬",
+        "スキンケア"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "ロート製薬公式YouTuber／VTuber。公式案内でXアカウントが公開されている。",
+      "sources": [
+        "https://scrapbox.io/vtuber/%E6%A0%B9%E7%BE%BD%E6%B8%85%E3%82%B3%E3%82%B3%E3%83%AD",
+        "https://vtuber-post.com/database/detail.php?id=UCnDZwUFMzqOBcF3bjRfZD-g"
+      ],
+      "geo": null
+    },
+    {
+      "id": "clarez",
+      "name": "クラリゼ",
+      "nameReading": "くらりぜ",
+      "xHandle": "clarez_ch",
+      "xUrl": "https://x.com/clarez_ch",
+      "industryIds": [
+        "corporate",
+        "transport"
+      ],
+      "collaborators": [
+        "ホンダアクセス"
+      ],
+      "tags": [
+        "企業公式",
+        "クルマ",
+        "ホンダアクセス"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "ホンダアクセスが運営するクルマVTuberユニット。公式プレスでXが案内されている。",
+      "sources": [
+        "https://www.honda.co.jp/ACCESS/press/2023/hac_topics2023022701.html",
+        "https://prtimes.jp/main/html/rd/p/000000068.000075261.html"
+      ],
+      "geo": null
+    },
+    {
+      "id": "an-anap",
+      "name": "An（アン）",
+      "nameReading": "あん",
+      "xHandle": "An_anap0331",
+      "xUrl": "https://x.com/An_anap0331",
+      "industryIds": [
+        "corporate"
+      ],
+      "collaborators": [
+        "ANAP"
+      ],
+      "tags": [
+        "企業公式",
+        "ファッション",
+        "ANAP"
+      ],
+      "platforms": [
+        "x"
+      ],
+      "summary": "ANAP公式VTuber。デビュー発表で公式Twitterが案内されている。",
+      "sources": [
+        "https://mypage.atpress.ne.jp/smart/news/1513183"
+      ],
+      "geo": null
+    },
+    {
+      "id": "ibara-hiyori",
+      "name": "茨ひより",
+      "nameReading": "いばら ひより",
+      "xHandle": "ibakira_Vtuber",
+      "xUrl": "https://x.com/ibakira_Vtuber",
+      "industryIds": [
+        "local-gov"
+      ],
+      "collaborators": [
+        "茨城県",
+        "いばキラTV"
+      ],
+      "tags": [
+        "自治体",
+        "茨城",
+        "観光"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "茨城県公認VTuber。いばキラTVアナウンサーとして県公式資料でXが案内されている。",
+      "sources": [
+        "https://www.pref.ibaraki.jp/somu/hodo/hodo/pressrelease/hodohappyoushiryou/2203/documents/240930promotion.pdf",
+        "https://www.pref.ibaraki.jp/bugai/koho/koho/pr/characters/hiyorin/ibarahiyori.html"
+      ],
+      "geo": null
+    },
+    {
+      "id": "iwate-sachiko",
+      "name": "岩手さちこ",
+      "nameReading": "いわて さちこ",
+      "xHandle": "iwate_vtuber",
+      "xUrl": "https://x.com/iwate_vtuber",
+      "industryIds": [
+        "local-gov"
+      ],
+      "collaborators": [
+        "岩手県"
+      ],
+      "tags": [
+        "自治体",
+        "岩手",
+        "観光"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "岩手県公認VTuber。県公式ページおよび業務資料でXが案内されている。",
+      "sources": [
+        "https://www.pref.iwate.jp/kensei/seisaku/1011972/1026485/index.html",
+        "http://kenta.edu.iwate-u.ac.jp/sachiko.pdf"
+      ],
+      "geo": null
+    },
+    {
+      "id": "nanaka",
+      "name": "奈々鹿",
+      "nameReading": "ななか",
+      "xHandle": "Vtuber_nanaka",
+      "xUrl": "https://x.com/Vtuber_nanaka",
+      "industryIds": [
+        "local-gov"
+      ],
+      "collaborators": [
+        "奈良県"
+      ],
+      "tags": [
+        "自治体",
+        "奈良",
+        "広報"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "奈良県広報担当VTuber。県公式ページでXアカウントが案内されている。",
+      "sources": [
+        "https://www.pref.nara.lg.jp/n002/p151347.html",
+        "https://www.pref.nara.lg.jp/documents/14280/240313vtuber.pdf"
+      ],
+      "geo": null
+    },
+    {
+      "id": "kasukabe-tsukushi",
+      "name": "春日部つくし",
+      "nameReading": "かすかべ つくし",
+      "xHandle": "kasukaBe_nyoki",
+      "xUrl": "https://x.com/kasukaBe_nyoki",
+      "industryIds": [
+        "local-gov"
+      ],
+      "collaborators": [
+        "埼玉県"
+      ],
+      "tags": [
+        "ご当地",
+        "埼玉",
+        "観光大使"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "埼玉バーチャル観光大使。本人活動の公式Xが公開資料で案内されている。",
+      "sources": [
+        "https://www.pref.saitama.lg.jp/a0806/saitamavtuber.html",
+        "https://group.kadokawa.co.jp/information/promotional_topics/article-11096.html"
+      ],
+      "geo": null
+    },
+    {
+      "id": "sorano-ao",
+      "name": "蒼藍アオ",
+      "nameReading": "そらの あお",
+      "xHandle": "02blue_sky20",
+      "xUrl": "https://x.com/02blue_sky20",
+      "industryIds": [
+        "local-gov"
+      ],
+      "collaborators": [],
+      "tags": [
+        "ご当地",
+        "徳島",
+        "観光"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "徳島県公認ご当地VTuber。公式サイトで徳島の魅力発信活動が案内されている。",
+      "sources": [
+        "https://soranoao.hp.peraichi.com/",
+        "https://prtimes.jp/main/html/rd/p/000000036.000058823.html"
+      ],
+      "geo": null
+    },
+    {
+      "id": "hanakoto-igusa",
+      "name": "花琴いぐさ",
+      "nameReading": "はなこと いぐさ",
+      "xHandle": "hanakoto82",
+      "xUrl": "https://x.com/hanakoto82",
+      "industryIds": [
+        "local-gov"
+      ],
+      "collaborators": [],
+      "tags": [
+        "ご当地",
+        "高知",
+        "四万十市"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "高知県四万十市観光大使を務めるご当地VTuber。観光協会・商業施設の公開案内でXが示されている。",
+      "sources": [
+        "https://www.daimaru.co.jp/tokyo/kochi/",
+        "https://www.shimanto-kankou.com/news/tourists/vtuber%e8%8a%b1%e7%90%b4%e3%81%84%e3%81%90%e3%81%95%e3%81%a1%e3%82%83%e3%82%93%e3%81%a8%e3%81%ae%e3%82%b3%e3%83%a9%e3%83%9c%e4%bc%81%e7%94%bb%ef%bc%81%e3%80%8c%e8%8f%9c%e3%81%ae%e8%8a%b1%e3%81%be.html"
+      ],
+      "geo": null
+    },
+    {
+      "id": "nema-ui",
+      "name": "根間うい",
+      "nameReading": "ねま うい",
+      "xHandle": "ui_nema",
+      "xUrl": "https://x.com/ui_nema",
+      "industryIds": [
+        "local-gov"
+      ],
+      "collaborators": [],
+      "tags": [
+        "ご当地",
+        "沖縄",
+        "広報"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "沖縄の魅力を発信するご当地VTuber。沖縄県警察バーチャル広報官としても公開任命されている。",
+      "sources": [
+        "https://okinawaclub.jp/nemaui/",
+        "https://www.police.pref.okinawa.jp/docs/2019073100034/",
+        "https://group.kadokawa.co.jp/information/promotional_topics/article-11096.html"
+      ],
+      "geo": null
+    },
+    {
+      "id": "minase-rika",
+      "name": "水無瀬りか",
+      "nameReading": "みなせ りか",
+      "xHandle": "rikaminase",
+      "xUrl": "https://x.com/rikaminase",
+      "industryIds": [
+        "education"
+      ],
+      "collaborators": [
+        "ぶいよび！"
+      ],
+      "tags": [
+        "教育",
+        "理系",
+        "学習"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "理系分野の学習コンテンツを発信する教育系VTuber。デビュー発表で公式Xが案内されている。",
+      "sources": [
+        "https://prtimes.jp/main/html/rd/p/000000007.000121427.html",
+        "https://v-yobi.com/"
+      ],
+      "geo": null
+    },
+    {
+      "id": "moroboshi-meguru",
+      "name": "諸星めぐる",
+      "nameReading": "もろぼし めぐる",
+      "xHandle": "boshi_megu",
+      "xUrl": "https://x.com/boshi_megu",
+      "industryIds": [
+        "education"
+      ],
+      "collaborators": [
+        "GAMABOOKS"
+      ],
+      "tags": [
+        "教育",
+        "民俗学",
+        "学術"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "民俗学・考現学をテーマに学ぶ楽しさを発信する書店員VTuber。公式サイトでXが案内されている。",
+      "sources": [
+        "https://www.moroboshi-meguru.jp/about",
+        "https://www.gamabooks.jp/blog/2024/09/18/184024"
+      ],
+      "geo": null
+    },
+    {
+      "id": "tokikaze-rin",
+      "name": "時風リン",
+      "nameReading": "ときかぜ りん",
+      "xHandle": "rin_fukuikeirin",
+      "xUrl": "https://x.com/rin_fukuikeirin",
+      "industryIds": [
+        "sports"
+      ],
+      "collaborators": [
+        "福井けいりん"
+      ],
+      "tags": [
+        "競輪",
+        "スポーツ",
+        "福井"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "福井けいりん公式VTuber。公式発表でXアカウントが案内されている。",
+      "sources": [
+        "https://www.f-keirin.jp/article/177",
+        "https://prtimes.jp/main/html/rd/p/000000081.000086211.html"
+      ],
+      "geo": null
+    },
+    {
+      "id": "suntory-nomu",
+      "name": "燦鳥ノム",
+      "nameReading": "さんとり のむ",
+      "xHandle": "suntory_nomu",
+      "xUrl": "https://x.com/suntory_nomu",
+      "industryIds": [
+        "food",
+        "corporate"
+      ],
+      "collaborators": [
+        "サントリー"
+      ],
+      "tags": [
+        "食品",
+        "飲料",
+        "企業公式"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "サントリー公式バーチャルYouTuber。公式特設ページおよびプレスでXが案内されている。",
+      "sources": [
+        "https://www.suntory.co.jp/enjoy/socialmedia/nomu/",
+        "https://kyodonewsprwire.jp/release/201811300962"
+      ],
+      "geo": null
+    },
+    {
+      "id": "shiroan",
+      "name": "shiroAN",
+      "nameReading": "しろあん",
+      "xHandle": "shiroAN2021",
+      "xUrl": "https://x.com/shiroAN2021",
+      "industryIds": [
+        "food"
+      ],
+      "collaborators": [],
+      "tags": [
+        "食品",
+        "あんこ",
+        "飲料"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "「飲むあんこ・theANko」のアイコンキャラクターとしてVTuber活動。プレスで公式Twitterが案内されている。",
+      "sources": [
+        "https://gourmetpress.net/1045971/"
+      ],
+      "geo": null
+    },
+    {
+      "id": "okutsunomiya-aira",
+      "name": "奥津宮アイラ",
+      "nameReading": "おくつのみや あいら",
+      "xHandle": "eno_aira",
+      "xUrl": "https://x.com/eno_aira",
+      "industryIds": [
+        "transport",
+        "local-gov"
+      ],
+      "collaborators": [
+        "江ノ島タクシー"
+      ],
+      "tags": [
+        "交通",
+        "タクシー",
+        "湘南"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "江ノ島タクシーの広報・公式VTuber。公式サイトのコンテスト案内等でXが示されている。",
+      "sources": [
+        "https://www.enoshima-taxi.jp/kankou/illustrationcontest2025/",
+        "https://www.showroom-live.com/event/enoshimataxi_pr19"
+      ],
+      "geo": null
+    },
+    {
+      "id": "tatsunomiya-mitsuki",
+      "name": "竜宮海月",
+      "nameReading": "たつのみや みつき",
+      "xHandle": "eno_mitsuki",
+      "xUrl": "https://x.com/eno_mitsuki",
+      "industryIds": [
+        "transport",
+        "local-gov"
+      ],
+      "collaborators": [
+        "江ノ島タクシー"
+      ],
+      "tags": [
+        "交通",
+        "タクシー",
+        "湘南"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "江ノ島タクシーの広報マスコット／公式VTuber。公式コンテスト案内でXが示されている。",
+      "sources": [
+        "https://www.enoshima-taxi.jp/kankou/illustrationcontest2025/",
+        "https://www.showroom-live.com/event/enoshimataxi_pr19"
+      ],
+      "geo": null
+    },
+    {
+      "id": "weatheroid-airi",
+      "name": "ウェザーロイド Airi",
+      "nameReading": "うぇざーろいど あいり",
+      "xHandle": "TypeA_Airi",
+      "xUrl": "https://x.com/TypeA_Airi",
+      "industryIds": [
+        "media",
+        "space"
+      ],
+      "collaborators": [
+        "ウェザーニューズ"
+      ],
+      "tags": [
+        "天気",
+        "メディア",
+        "科学"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "ウェザーニューズ所属のお天気アンドロイド／VTuber。公式YouTube説明でXが案内されている。",
+      "sources": [
+        "http://weathernews.jp/weatheroid/",
+        "https://www.youtube.com/watch?v=npwPNMCpvRU"
+      ],
+      "geo": null
+    },
+    {
+      "id": "amanohare-hokaru",
+      "name": "天晴ほかる",
+      "nameReading": "あまのはれ ほかる",
+      "xHandle": "amanoharehokaru",
+      "xUrl": "https://x.com/amanoharehokaru",
+      "industryIds": [
+        "media",
+        "local-gov"
+      ],
+      "collaborators": [
+        "OHK岡山放送"
+      ],
+      "tags": [
+        "放送局",
+        "岡山",
+        "ご当地"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "OHK岡山放送公認VTuber。デビュー発表で公式Xが案内されている。",
+      "sources": [
+        "https://prtimes.jp/main/html/rd/p/000000011.000115621.html",
+        "https://unibirth.live/talent/amanohare-hokaru/"
+      ],
+      "geo": null
+    },
+    {
+      "id": "konohana-sakuya",
+      "name": "木乃華サクヤ",
+      "nameReading": "このはな さくや",
+      "xHandle": "konohanyasakuya",
+      "xUrl": "https://x.com/konohanyasakuya",
+      "industryIds": [
+        "media",
+        "local-gov"
+      ],
+      "collaborators": [
+        "静岡新聞社",
+        "静岡放送"
+      ],
+      "tags": [
+        "放送局",
+        "静岡",
+        "ご当地"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "静岡新聞社・静岡放送公認VTuber。デビュー発表で公式Twitterが案内されている。",
+      "sources": [
+        "https://prtimes.jp/main/html/rd/p/000000002.000080308.html",
+        "https://group.kadokawa.co.jp/information/promotional_topics/article-11096.html"
+      ],
+      "geo": null
+    },
+    {
+      "id": "arune-tina",
+      "name": "歩音ティナ",
+      "nameReading": "あるね てぃな",
+      "xHandle": "arunetina",
+      "xUrl": "https://x.com/arunetina",
+      "industryIds": [
+        "media",
+        "local-gov"
+      ],
+      "collaborators": [
+        "FBC福井放送"
+      ],
+      "tags": [
+        "放送局",
+        "福井",
+        "ご当地"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "FBC福井放送公認VTuber。デビュー発表で公式Xが案内されている。",
+      "sources": [
+        "https://prtimes.jp/main/html/rd/p/000000009.000115621.html",
+        "https://unibirth.live/talent/arune-tina/"
+      ],
+      "geo": null
+    },
+    {
+      "id": "tochimiya-ruriha",
+      "name": "栃宮るりは",
+      "nameReading": "とちみや るりは",
+      "xHandle": "tochimiyaruriha",
+      "xUrl": "https://x.com/tochimiyaruriha",
+      "industryIds": [
+        "media",
+        "local-gov"
+      ],
+      "collaborators": [
+        "下野新聞社"
+      ],
+      "tags": [
+        "新聞",
+        "栃木",
+        "ご当地"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "下野新聞社公認VTuber。デビュー発表で公式Xが案内されている。",
+      "sources": [
+        "https://prtimes.jp/main/html/rd/p/000000012.000077069.html",
+        "https://www.shimotsuke.co.jp/list/company/tochimiyaruriha"
+      ],
+      "geo": null
+    },
+    {
+      "id": "laplace-misa",
+      "name": "桜樹美彩",
+      "nameReading": "さくらぎ みさ",
+      "xHandle": "Misa_sakuragi_V",
+      "xUrl": "https://x.com/Misa_sakuragi_V",
+      "industryIds": [
+        "corporate"
+      ],
+      "collaborators": [
+        "ラプラス"
+      ],
+      "tags": [
+        "企業",
+        "広報",
+        "WEB"
+      ],
+      "platforms": [
+        "x"
+      ],
+      "summary": "株式会社ラプラスのWEB広報係として活動するVTuber。公式告知でXが案内されている。",
+      "sources": [
+        "https://www.laplace.co.jp/vtuber-collab/"
+      ],
+      "geo": null
+    },
+    {
+      "id": "nema-ui-police",
+      "name": "根間うい（県警広報官）",
+      "nameReading": "ねま うい",
+      "xHandle": "ui_nema_police",
+      "xUrl": "https://x.com/ui_nema_police",
+      "industryIds": [
+        "local-gov"
+      ],
+      "collaborators": [
+        "沖縄県警察"
+      ],
+      "tags": [
+        "沖縄",
+        "広報",
+        "防犯"
+      ],
+      "platforms": [
+        "x"
+      ],
+      "summary": "沖縄県警察バーチャル広報官としての公式X。県警SNS一覧で案内されている。",
+      "sources": [
+        "https://www.police.pref.okinawa.jp/docs/2019073100034/"
+      ],
+      "geo": null
+    },
+    {
+      "id": "nekomata-okayu",
+      "name": "猫又おかゆ",
+      "nameReading": "ねこまた おかゆ",
+      "xHandle": "nekomataokayu",
+      "xUrl": "https://x.com/nekomataokayu",
+      "industryIds": [
+        "game",
+        "idol-anime"
+      ],
+      "collaborators": [
+        "ホロライブ"
+      ],
+      "tags": [
+        "ゲーム",
+        "ホロライブゲーマーズ",
+        "アイドル"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "ホロライブゲーマーズ所属。デビュー発表および公式ライブニュースでXが案内されている。",
+      "sources": [
+        "https://prtimes.jp/main/html/rd/p/000000047.000030268.html",
+        "https://hololive.hololivepro.com/news/20220811-01-76/"
+      ],
+      "geo": null
+    },
+    {
+      "id": "inugami-korone",
+      "name": "戌神ころね",
+      "nameReading": "いぬがみ ころね",
+      "xHandle": "inugamikorone",
+      "xUrl": "https://x.com/inugamikorone",
+      "industryIds": [
+        "game",
+        "idol-anime"
+      ],
+      "collaborators": [
+        "ホロライブ"
+      ],
+      "tags": [
+        "ゲーム",
+        "ホロライブゲーマーズ",
+        "アイドル"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "ホロライブゲーマーズ所属。公式ニュースでXアカウントが案内されている。",
+      "sources": [
+        "https://hololive.hololivepro.com/news/20220811-01-76/",
+        "https://prtimes.jp/main/html/rd/p/000000047.000030268.html"
+      ],
+      "geo": null
+    },
+    {
+      "id": "yakumo-beni",
+      "name": "八雲べに",
+      "nameReading": "やくも べに",
+      "xHandle": "beni_yakumo",
+      "xUrl": "https://x.com/beni_yakumo",
+      "industryIds": [
+        "game"
+      ],
+      "collaborators": [
+        "ぶいすぽっ！"
+      ],
+      "tags": [
+        "ゲーム",
+        "eスポーツ",
+        "ぶいすぽっ！"
+      ],
+      "platforms": [
+        "x",
+        "youtube",
+        "twitch"
+      ],
+      "summary": "ぶいすぽっ！所属。ゲーム配信を行うメンバーとして公開チャンネル案内でXが示されている。",
+      "sources": [
+        "https://vspo.jp/",
+        "https://www.youtube.com/watch?v=X5h-r16QnVo"
+      ],
+      "geo": null
+    },
+    {
+      "id": "monokaki-henshu",
+      "name": "物描へんしゅ",
+      "nameReading": "ものかき へんしゅ",
+      "xHandle": "monokakihenshu",
+      "xUrl": "https://x.com/monokakihenshu",
+      "industryIds": [
+        "media"
+      ],
+      "collaborators": [
+        "VTuber mode"
+      ],
+      "tags": [
+        "メディア",
+        "雑誌",
+        "編集"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "VTuber専門誌『VTuber mode』公認VTuber。デビュー発表で公式Xが案内されている。",
+      "sources": [
+        "https://prtimes.jp/main/html/rd/p/000000007.000115621.html"
+      ],
+      "geo": null
+    },
+    {
+      "id": "fukaya-eiichi",
+      "name": "深谷栄一",
+      "nameReading": "ふかや えいいち",
+      "xHandle": "fukaya_seiten",
+      "xUrl": "https://x.com/fukaya_seiten",
+      "industryIds": [
+        "local-gov",
+        "education"
+      ],
+      "collaborators": [
+        "深谷市"
+      ],
+      "tags": [
+        "自治体",
+        "深谷",
+        "歴史"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "深谷市公式VTuber。市公式ページおよび市関連サイトでXが案内されている。",
+      "sources": [
+        "https://www.city.fukaya.saitama.jp/soshiki/shibusawa/seisaku/tanto/19598.html",
+        "https://www.fukkachan.com/info/73vtuber.html"
+      ],
+      "geo": null
+    },
+    {
+      "id": "ookami-mio",
+      "name": "大神ミオ",
+      "nameReading": "おおかみ みお",
+      "xHandle": "ookamimio",
+      "xUrl": "https://x.com/ookamimio",
+      "industryIds": [
+        "game",
+        "idol-anime"
+      ],
+      "collaborators": [
+        "ホロライブ"
+      ],
+      "tags": [
+        "ゲーム",
+        "ホロライブゲーマーズ",
+        "アイドル"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "ホロライブゲーマーズ所属。ホロライブ公式タレントとして公開されている。",
+      "sources": [
+        "https://hololive.hololivepro.com/news/20220608-03-2/",
+        "https://prtimes.jp/main/html/rd/p/000000011.000030268.html"
+      ],
+      "geo": null
+    },
+    {
+      "id": "fuji-aoi",
+      "name": "富士葵",
+      "nameReading": "ふじ あおい",
+      "xHandle": "fuji_aoi_0618",
+      "xUrl": "https://x.com/fuji_aoi_0618",
+      "industryIds": [
+        "sports",
+        "idol-anime"
+      ],
+      "collaborators": [
+        "清水エスパルス"
+      ],
+      "tags": [
+        "スポーツ",
+        "サッカー",
+        "サポーター"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "清水エスパルス公式新人サポーターに任命されたバーチャルタレント。クラブ公式発表およびプレスでXが案内されている。",
+      "sources": [
+        "https://www.s-pulse.co.jp/news/detail/42120",
+        "https://prtimes.jp/main/html/rd/p/000000082.000018900.html"
+      ],
+      "geo": null
+    },
+    {
+      "id": "shukyu-yume",
+      "name": "蹴球夢",
+      "nameReading": "しゅうきゅう ゆめ",
+      "xHandle": "shukyuyume",
+      "xUrl": "https://x.com/shukyuyume",
+      "industryIds": [
+        "sports"
+      ],
+      "collaborators": [
+        "FC岐阜"
+      ],
+      "tags": [
+        "スポーツ",
+        "サッカー",
+        "Jリーグ"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "FC岐阜公式VTuber。クラブ公式SNSページでXが案内されている。",
+      "sources": [
+        "https://www.fc-gifu.com/news_information/47686.html",
+        "https://www.fc-gifu.com/fan/sns/"
+      ],
+      "geo": null
+    },
+    {
+      "id": "maiari-iyona",
+      "name": "内江良いよな",
+      "nameReading": "うちえら いよな",
+      "xHandle": "maiari_iyona",
+      "xUrl": "https://x.com/maiari_iyona",
+      "industryIds": [
+        "corporate",
+        "local-gov"
+      ],
+      "collaborators": [
+        "大阪ガス"
+      ],
+      "tags": [
+        "企業公式",
+        "関西",
+        "大阪ガス"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "大阪ガス公認VTuberユニット「まいどありーな」のメンバー。公式サイトでXが案内されている。",
+      "sources": [
+        "https://www.maidoarina.com/"
+      ],
+      "geo": null
+    },
+    {
+      "id": "maiari-ria",
+      "name": "安条屋りあ",
+      "nameReading": "あんじょうや りあ",
+      "xHandle": "maiari_ria",
+      "xUrl": "https://x.com/maiari_ria",
+      "industryIds": [
+        "corporate",
+        "local-gov"
+      ],
+      "collaborators": [
+        "大阪ガス"
+      ],
+      "tags": [
+        "企業公式",
+        "関西",
+        "大阪ガス"
+      ],
+      "platforms": [
+        "x",
+        "youtube"
+      ],
+      "summary": "大阪ガス公認VTuberユニット「まいどありーな」のメンバー。公式サイトでXが案内されている。",
+      "sources": [
+        "https://www.maidoarina.com/"
+      ],
       "geo": null
     }
   ]

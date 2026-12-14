@@ -40,6 +40,9 @@ describe("catalog seed", () => {
         "local-gov",
         "education",
         "sports",
+        "food",
+        "transport",
+        "media",
       ]),
     );
   });
