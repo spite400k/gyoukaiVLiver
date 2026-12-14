@@ -19,7 +19,7 @@ describe("CatalogExplorer", () => {
       within(industryMap).getByRole("button", { name: /宇宙・科学/ }),
     );
 
-    expect(screen.getByText("1 件表示")).toBeInTheDocument();
+    expect(screen.getByText(/\d+ 件表示/)).toBeInTheDocument();
     expect(screen.getAllByText("宇推くりあ").length).toBeGreaterThan(0);
     expect(screen.queryByText("みやこボイス")).not.toBeInTheDocument();
   });

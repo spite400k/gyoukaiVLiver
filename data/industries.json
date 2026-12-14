@@ -48,6 +48,27 @@
       "description": "スポーツチームや競技の盛り上げ",
       "parentId": null,
       "order": 7
+    },
+    {
+      "id": "food",
+      "name": "食品・飲料",
+      "description": "食品・飲料ブランドや食文化の発信",
+      "parentId": null,
+      "order": 8
+    },
+    {
+      "id": "transport",
+      "name": "鉄道・交通",
+      "description": "鉄道・タクシーなど交通関連の発信",
+      "parentId": null,
+      "order": 9
+    },
+    {
+      "id": "media",
+      "name": "メディア",
+      "description": "放送局・新聞などメディア公認の発信",
+      "parentId": null,
+      "order": 10
     }
   ]
 }
