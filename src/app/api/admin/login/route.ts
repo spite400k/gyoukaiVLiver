@@ -1,15 +1,20 @@
 import { NextResponse } from "next/server";
 import { getAdminPassword, verifyAdminPassword } from "@/lib/auth/password";
 import { setAdminSessionCookie } from "@/lib/auth/session";
+import { clientIpKey } from "@/lib/request/client-ip";
 import { checkRateLimit } from "@/lib/submission/rate-limit";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const rate = checkRateLimit(`admin-login:${request.headers.get("x-forwarded-for") || "local"}`, Date.now(), {
-    windowMs: 60_000,
-    max: 10,
-  });
+  const rate = checkRateLimit(
+    `admin-login:${clientIpKey(request)}`,
+    Date.now(),
+    {
+      windowMs: 60_000,
+      max: 10,
+    },
+  );
   if (!rate.allowed) {
     return NextResponse.json(
       { ok: false, message: "ログイン試行が多すぎます。" },

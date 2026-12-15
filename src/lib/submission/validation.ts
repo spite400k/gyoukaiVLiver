@@ -1,6 +1,8 @@
 import { getIndustries, getVLivers } from "@/lib/catalog";
+import { FIELD_LIMITS } from "./limits";
 import type {
   SubmissionFormInput,
+  SubmissionUpdateInput,
   ValidationIssue,
   ValidationResult,
 } from "./types";
@@ -49,6 +51,42 @@ export function knownHandles(): Set<string> {
   return new Set(getVLivers().map((item) => item.xHandle.toLowerCase()));
 }
 
+function pushTooLong(
+  issues: ValidationIssue[],
+  field: string,
+  value: string,
+  max: number,
+  label: string,
+): void {
+  if (value.length > max) {
+    issues.push({
+      field,
+      message: `${label}は${max}文字以内で入力してください。`,
+    });
+  }
+}
+
+function validateCollaboratorsList(
+  issues: ValidationIssue[],
+  collaborators: string[],
+): void {
+  if (collaborators.length > FIELD_LIMITS.maxCollaborators) {
+    issues.push({
+      field: "collaborators",
+      message: `関連人物・組織は${FIELD_LIMITS.maxCollaborators}件以内にしてください。`,
+    });
+  }
+  for (const item of collaborators) {
+    if (item.length > FIELD_LIMITS.collaboratorItem) {
+      issues.push({
+        field: "collaborators",
+        message: `関連人物・組織の各項目は${FIELD_LIMITS.collaboratorItem}文字以内にしてください。`,
+      });
+      break;
+    }
+  }
+}
+
 export function validateSubmissionInput(
   input: SubmissionFormInput,
   options?: {
@@ -70,6 +108,7 @@ export function validateSubmissionInput(
   if (!name) {
     issues.push({ field: "name", message: "名前は必須です。" });
   }
+  pushTooLong(issues, "name", name, FIELD_LIMITS.name, "名前");
 
   const handle = extractXHandle(xUrl);
   if (!xUrl) {
@@ -80,6 +119,7 @@ export function validateSubmissionInput(
       message: "X（Twitter）のプロフィールURL形式で入力してください。",
     });
   } else {
+    pushTooLong(issues, "xUrl", xUrl, FIELD_LIMITS.url, "X URL");
     const handles = options?.existingHandles ?? knownHandles();
     const allow = options?.allowHandle?.toLowerCase();
     if (
@@ -103,6 +143,13 @@ export function validateSubmissionInput(
         message: "「その他」を選んだ場合は業界名を入力してください。",
       });
     }
+    pushTooLong(
+      issues,
+      "industryOther",
+      industryOther,
+      FIELD_LIMITS.industryOther,
+      "業界名",
+    );
   } else if (!industryIds.has(industryId)) {
     issues.push({ field: "industryId", message: "不正な業界です。" });
   }
@@ -110,6 +157,17 @@ export function validateSubmissionInput(
   if (!summary) {
     issues.push({ field: "summary", message: "説明は必須です。" });
   }
+  pushTooLong(issues, "summary", summary, FIELD_LIMITS.summary, "説明");
+
+  pushTooLong(
+    issues,
+    "collaborators",
+    collaboratorsRaw,
+    FIELD_LIMITS.collaboratorsRaw,
+    "関連人物・組織",
+  );
+  const collaborators = parseCollaborators(collaboratorsRaw);
+  validateCollaboratorsList(issues, collaborators);
 
   if (!sourceUrl) {
     issues.push({ field: "sourceUrl", message: "出典URLは必須です。" });
@@ -118,13 +176,25 @@ export function validateSubmissionInput(
       field: "sourceUrl",
       message: "出典URLは http(s) 形式で入力してください。",
     });
+  } else {
+    pushTooLong(issues, "sourceUrl", sourceUrl, FIELD_LIMITS.url, "出典URL");
   }
 
-  if (platformUrl && !isHttpUrl(platformUrl)) {
-    issues.push({
-      field: "platformUrl",
-      message: "配信プラットフォームURLは http(s) 形式で入力してください。",
-    });
+  if (platformUrl) {
+    if (!isHttpUrl(platformUrl)) {
+      issues.push({
+        field: "platformUrl",
+        message: "配信プラットフォームURLは http(s) 形式で入力してください。",
+      });
+    } else {
+      pushTooLong(
+        issues,
+        "platformUrl",
+        platformUrl,
+        FIELD_LIMITS.url,
+        "配信プラットフォームURL",
+      );
+    }
   }
 
   if (issues.length > 0 || !handle) {
@@ -139,10 +209,125 @@ export function validateSubmissionInput(
       xUrl: normalizeXUrl(xUrl, handle),
       industryId,
       industryOther: industryId === "other" ? industryOther : undefined,
-      collaborators: parseCollaborators(collaboratorsRaw),
+      collaborators,
       summary,
       sourceUrl,
       platformUrl: platformUrl || undefined,
     },
   };
+}
+
+/**
+ * 管理画面の部分更新用。設定されたフィールドだけを検証する。
+ */
+export function validateSubmissionUpdate(
+  patch: SubmissionUpdateInput,
+): { ok: true } | { ok: false; issues: ValidationIssue[] } {
+  const issues: ValidationIssue[] = [];
+
+  if (patch.name !== undefined) {
+    const name = patch.name.trim();
+    if (!name) {
+      issues.push({ field: "name", message: "名前は必須です。" });
+    }
+    pushTooLong(issues, "name", name, FIELD_LIMITS.name, "名前");
+  }
+
+  if (patch.xUrl !== undefined) {
+    const xUrl = patch.xUrl.trim();
+    const handle = extractXHandle(xUrl);
+    if (!isHttpUrl(xUrl) || !handle) {
+      issues.push({
+        field: "xUrl",
+        message: "X（Twitter）のプロフィールURL形式で入力してください。",
+      });
+    } else {
+      pushTooLong(issues, "xUrl", xUrl, FIELD_LIMITS.url, "X URL");
+    }
+  }
+
+  if (patch.industryOther !== undefined) {
+    pushTooLong(
+      issues,
+      "industryOther",
+      patch.industryOther.trim(),
+      FIELD_LIMITS.industryOther,
+      "業界名",
+    );
+  }
+
+  if (patch.summary !== undefined) {
+    const summary = patch.summary.trim();
+    if (!summary) {
+      issues.push({ field: "summary", message: "説明は必須です。" });
+    }
+    pushTooLong(issues, "summary", summary, FIELD_LIMITS.summary, "説明");
+  }
+
+  if (patch.sourceUrl !== undefined) {
+    const sourceUrl = patch.sourceUrl.trim();
+    if (!sourceUrl) {
+      issues.push({ field: "sourceUrl", message: "出典URLは必須です。" });
+    } else if (!isHttpUrl(sourceUrl)) {
+      issues.push({
+        field: "sourceUrl",
+        message: "出典URLは http(s) 形式で入力してください。",
+      });
+    } else {
+      pushTooLong(issues, "sourceUrl", sourceUrl, FIELD_LIMITS.url, "出典URL");
+    }
+  }
+
+  if (patch.platformUrl !== undefined && patch.platformUrl !== null) {
+    const platformUrl = patch.platformUrl.trim();
+    if (platformUrl) {
+      if (!isHttpUrl(platformUrl)) {
+        issues.push({
+          field: "platformUrl",
+          message: "配信プラットフォームURLは http(s) 形式で入力してください。",
+        });
+      } else {
+        pushTooLong(
+          issues,
+          "platformUrl",
+          platformUrl,
+          FIELD_LIMITS.url,
+          "配信プラットフォームURL",
+        );
+      }
+    }
+  }
+
+  if (patch.collaborators !== undefined) {
+    if (typeof patch.collaborators === "string") {
+      pushTooLong(
+        issues,
+        "collaborators",
+        patch.collaborators.trim(),
+        FIELD_LIMITS.collaboratorsRaw,
+        "関連人物・組織",
+      );
+      validateCollaboratorsList(
+        issues,
+        parseCollaborators(patch.collaborators),
+      );
+    } else {
+      validateCollaboratorsList(issues, patch.collaborators);
+    }
+  }
+
+  if (patch.adminNote !== undefined && patch.adminNote !== null) {
+    pushTooLong(
+      issues,
+      "adminNote",
+      patch.adminNote,
+      FIELD_LIMITS.adminNote,
+      "管理メモ",
+    );
+  }
+
+  if (issues.length > 0) {
+    return { ok: false, issues };
+  }
+  return { ok: true };
 }
