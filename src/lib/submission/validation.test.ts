@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { FIELD_LIMITS } from "./limits";
 import {
   extractXHandle,
   isHttpUrl,
   parseCollaborators,
   validateSubmissionInput,
+  validateSubmissionUpdate,
 } from "./validation";
 
 describe("extractXHandle", () => {
@@ -88,6 +90,45 @@ describe("validateSubmissionInput", () => {
     expect(result.issues.some((item) => item.field === "industryOther")).toBe(
       true,
     );
+  });
+
+  it("rejects fields that exceed length limits", () => {
+    const result = validateSubmissionInput(
+      {
+        ...base,
+        name: "あ".repeat(FIELD_LIMITS.name + 1),
+        summary: "い".repeat(FIELD_LIMITS.summary + 1),
+      },
+      { existingHandles: new Set() },
+    );
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    const fields = result.issues.map((item) => item.field);
+    expect(fields).toEqual(expect.arrayContaining(["name", "summary"]));
+  });
+});
+
+describe("validateSubmissionUpdate", () => {
+  it("rejects non-http(s) source and platform URLs", () => {
+    const result = validateSubmissionUpdate({
+      sourceUrl: "javascript:alert(1)",
+      platformUrl: "data:text/html,hi",
+    });
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    const fields = result.issues.map((item) => item.field);
+    expect(fields).toEqual(
+      expect.arrayContaining(["sourceUrl", "platformUrl"]),
+    );
+  });
+
+  it("accepts http(s) patch fields within limits", () => {
+    const result = validateSubmissionUpdate({
+      name: "更新名",
+      sourceUrl: "https://example.com/press",
+      platformUrl: "https://youtube.com/@example",
+    });
+    expect(result.ok).toBe(true);
   });
 });
 

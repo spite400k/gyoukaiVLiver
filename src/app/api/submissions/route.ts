@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import { getSeedVLivers } from "@/lib/catalog";
+import {
+  MAX_SUBMISSION_BODY_BYTES,
+  readJsonBodyLimited,
+} from "@/lib/request/body-limit";
+import { clientIpKey } from "@/lib/request/client-ip";
 import { checkRateLimit } from "@/lib/submission/rate-limit";
 import type { SubmissionFormInput } from "@/lib/submission/types";
 import { validateSubmissionInput } from "@/lib/submission/validation";
@@ -7,16 +12,8 @@ import { getSubmissionStore } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
-function clientKey(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    return forwarded.split(",")[0]?.trim() || "unknown";
-  }
-  return request.headers.get("x-real-ip") || "unknown";
-}
-
 export async function POST(request: Request) {
-  const rate = checkRateLimit(`submit:${clientKey(request)}`);
+  const rate = checkRateLimit(`submit:${clientIpKey(request)}`);
   if (!rate.allowed) {
     return NextResponse.json(
       {
@@ -32,15 +29,17 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: SubmissionFormInput;
-  try {
-    body = (await request.json()) as SubmissionFormInput;
-  } catch {
+  const parsed = await readJsonBodyLimited<SubmissionFormInput>(
+    request,
+    MAX_SUBMISSION_BODY_BYTES,
+  );
+  if (!parsed.ok) {
     return NextResponse.json(
-      { ok: false, message: "リクエスト形式が不正です。" },
-      { status: 400 },
+      { ok: false, message: parsed.message },
+      { status: parsed.status },
     );
   }
+  const body = parsed.value;
 
   // ハニーポット: 埋まっていたら成功風レスポンスを返して実データは作らない
   if (body.companyWebsite && body.companyWebsite.trim()) {

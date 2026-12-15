@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth/require-admin";
+import {
+  MAX_ADMIN_PATCH_BODY_BYTES,
+  readJsonBodyLimited,
+} from "@/lib/request/body-limit";
 import type { SubmissionUpdateInput } from "@/lib/submission/types";
+import { validateSubmissionUpdate } from "@/lib/submission/validation";
 import { getSubmissionStore } from "@/lib/storage";
 
 export const runtime = "nodejs";
@@ -32,12 +37,22 @@ export async function PATCH(request: Request, context: RouteContext) {
   }
   const { id } = await context.params;
 
-  let patch: SubmissionUpdateInput;
-  try {
-    patch = (await request.json()) as SubmissionUpdateInput;
-  } catch {
+  const parsed = await readJsonBodyLimited<SubmissionUpdateInput>(
+    request,
+    MAX_ADMIN_PATCH_BODY_BYTES,
+  );
+  if (!parsed.ok) {
     return NextResponse.json(
-      { ok: false, message: "リクエスト形式が不正です。" },
+      { ok: false, message: parsed.message },
+      { status: parsed.status },
+    );
+  }
+  const patch = parsed.value;
+
+  const validated = validateSubmissionUpdate(patch);
+  if (!validated.ok) {
+    return NextResponse.json(
+      { ok: false, issues: validated.issues },
       { status: 400 },
     );
   }
