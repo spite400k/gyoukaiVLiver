@@ -12,7 +12,7 @@ function assertRequiredFields(vliver: VLiver) {
   expect(vliver.xHandle.trim().length).toBeGreaterThan(0);
   expect(vliver.xUrl.trim().length).toBeGreaterThan(0);
   expect(Array.isArray(vliver.industryIds)).toBe(true);
-  expect(vliver.industryIds.length).toBeGreaterThan(0);
+  expect(Array.isArray(vliver.stances)).toBe(true);
   expect(Array.isArray(vliver.collaborators)).toBe(true);
   expect(Array.isArray(vliver.tags)).toBe(true);
   expect(vliver.tags.length).toBeGreaterThan(0);
@@ -77,10 +77,45 @@ describe("seed data validation", () => {
     }
   });
 
-  it("covers every top-level industry at least once", () => {
+  it("covers every top-level industry except game, which now requires official recognition", () => {
     const covered = new Set(vlivers.flatMap((item) => item.industryIds));
     for (const industry of industries) {
+      if (industry.id === "game") {
+        continue;
+      }
       expect(covered.has(industry.id)).toBe(true);
+    }
+  });
+
+  it("uses only known stance labels and keeps both when applicable", () => {
+    const allowed = new Set(["official", "self"]);
+    let both = 0;
+    for (const vliver of vlivers) {
+      for (const stance of vliver.stances) {
+        expect(allowed.has(stance)).toBe(true);
+      }
+      expect(new Set(vliver.stances).size).toBe(vliver.stances.length);
+      if (
+        vliver.stances.includes("official") &&
+        vliver.stances.includes("self")
+      ) {
+        both += 1;
+      }
+    }
+    expect(both).toBeGreaterThan(0);
+    expect(vlivers.some((item) => item.stances.includes("self"))).toBe(true);
+    expect(vlivers.some((item) => item.stances.includes("official"))).toBe(true);
+  });
+
+  it("does not assign game industry without official game recognition in sources", () => {
+    for (const vliver of vlivers) {
+      if (!vliver.industryIds.includes("game")) {
+        continue;
+      }
+      const evidence = `${vliver.summary} ${(vliver.sources ?? []).join(" ")}`;
+      expect(/ゲーム.+(公認|公式)|公認.+ゲーム|公式.+ゲーム/.test(evidence)).toBe(
+        true,
+      );
     }
   });
 });

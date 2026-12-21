@@ -1,7 +1,13 @@
 import { randomUUID } from "crypto";
 import type { VLiver } from "@/lib/types";
 import { sql } from "@/lib/db";
-import { extractXHandle, parseCollaborators } from "@/lib/submission/validation";
+import { normalizeStances } from "@/lib/catalog";
+import {
+  extractXHandle,
+  parseCollaborators,
+  parseStances,
+} from "@/lib/submission/validation";
+import type { AffiliationStance } from "@/lib/types";
 import type {
   SubmissionRecord,
   SubmissionStatus,
@@ -23,6 +29,7 @@ type SubmissionRow = {
   summary: string;
   source_url: string;
   platform_url: string | null;
+  stances: AffiliationStance[] | string | null;
   approved_vliver: VLiver | string | null;
   admin_note: string | null;
 };
@@ -84,6 +91,13 @@ function rowToRecord(row: SubmissionRow): SubmissionRecord {
     summary: row.summary,
     sourceUrl: row.source_url,
     platformUrl: row.platform_url ?? undefined,
+    stances: normalizeStances(
+      Array.isArray(row.stances)
+        ? row.stances
+        : typeof row.stances === "string"
+          ? parseJsonArray(row.stances)
+          : [],
+    ),
     approvedVLiver: parseApprovedVLiver(row.approved_vliver),
     adminNote: row.admin_note ?? undefined,
   };
@@ -96,10 +110,11 @@ export class PostgresSubmissionStore implements SubmissionStore {
     const rows = await sql<SubmissionRow>(
       `insert into submissions (
         id, created_at, updated_at, status, name, x_handle, x_url,
-        industry_id, industry_other, collaborators, summary, source_url, platform_url
+        industry_id, industry_other, collaborators, summary, source_url, platform_url,
+        stances
       ) values (
         $1, $2::timestamptz, $3::timestamptz, 'pending', $4, $5, $6,
-        $7, $8, $9::jsonb, $10, $11, $12
+        $7, $8, $9::jsonb, $10, $11, $12, $13::jsonb
       ) returning *`,
       [
         id,
@@ -114,6 +129,7 @@ export class PostgresSubmissionStore implements SubmissionStore {
         input.summary,
         input.sourceUrl,
         input.platformUrl ?? null,
+        JSON.stringify(normalizeStances(input.stances)),
       ],
     );
     const row = rows[0];
@@ -193,6 +209,11 @@ export class PostgresSubmissionStore implements SubmissionStore {
           ? patch.adminNote
           : (current.adminNote ?? null);
 
+    const stances =
+      patch.stances !== undefined
+        ? parseStances(patch.stances)
+        : current.stances;
+
     const updatedAt = new Date().toISOString();
     const rows = await sql<SubmissionRow>(
       `update submissions set
@@ -205,8 +226,9 @@ export class PostgresSubmissionStore implements SubmissionStore {
         summary = $8,
         source_url = $9,
         platform_url = $10,
-        admin_note = $11,
-        updated_at = $12::timestamptz
+        stances = $11::jsonb,
+        admin_note = $12,
+        updated_at = $13::timestamptz
       where id = $1
       returning *`,
       [
@@ -220,6 +242,7 @@ export class PostgresSubmissionStore implements SubmissionStore {
         patch.summary?.trim() ?? current.summary,
         patch.sourceUrl?.trim() ?? current.sourceUrl,
         platformUrl,
+        JSON.stringify(stances),
         adminNote,
         updatedAt,
       ],

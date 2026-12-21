@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Industry } from "@/lib/types";
+import type { AffiliationStance, Industry } from "@/lib/types";
 import type { ValidationIssue } from "@/lib/submission/types";
 
 type SubmitFormProps = {
@@ -17,6 +17,8 @@ type FormState = {
   summary: string;
   sourceUrl: string;
   platformUrl: string;
+  official: boolean;
+  self: boolean;
   companyWebsite: string;
 };
 
@@ -29,8 +31,21 @@ const initialState: FormState = {
   summary: "",
   sourceUrl: "",
   platformUrl: "",
+  official: false,
+  self: false,
   companyWebsite: "",
 };
+
+function selectedStances(form: FormState): AffiliationStance[] {
+  const stances: AffiliationStance[] = [];
+  if (form.self) {
+    stances.push("self");
+  }
+  if (form.official) {
+    stances.push("official");
+  }
+  return stances;
+}
 
 export function SubmitForm({ industries }: SubmitFormProps) {
   const [form, setForm] = useState<FormState>(initialState);
@@ -53,7 +68,18 @@ export function SubmitForm({ industries }: SubmitFormProps) {
       const response = await fetch("/api/submissions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          name: form.name,
+          xUrl: form.xUrl,
+          industryId: form.industryId,
+          industryOther: form.industryOther,
+          collaborators: form.collaborators,
+          summary: form.summary,
+          sourceUrl: form.sourceUrl,
+          platformUrl: form.platformUrl,
+          companyWebsite: form.companyWebsite,
+          stances: selectedStances(form),
+        }),
       });
       const data = (await response.json()) as {
         ok: boolean;
@@ -103,7 +129,7 @@ export function SubmitForm({ industries }: SubmitFormProps) {
     <form className="panel section submit-form" onSubmit={onSubmit} noValidate>
       <h2 className="section-title">掲載情報を投稿</h2>
       <p className="section-note">
-        公開情報のみを記入してください。出典URLは必須です。審査後にカタログへ反映されます。
+        公開情報のみを記入してください。出典URLは必須です。公認・自認は分かる範囲で選び、両方当てはまる場合は両方選んでください。審査後にカタログへ反映されます。
       </p>
 
       {message ? <p className="form-banner">{message}</p> : null}
@@ -168,6 +194,45 @@ export function SubmitForm({ industries }: SubmitFormProps) {
             <span className="field-error">{fieldError("industryId")}</span>
           ) : null}
         </div>
+
+        <fieldset className="field field-span stance-fieldset">
+          <legend>区分（必須・複数可）</legend>
+          <p className="section-note">
+            自認は本人が業界を名乗っている場合、公認は企業・自治体・公式などからの認定がある場合です。ゲームは公認がある場合だけ業界に含めます。
+          </p>
+          <div className="stance-options">
+            <label htmlFor="stance-self">
+              <input
+                id="stance-self"
+                name="stance-self"
+                type="checkbox"
+                checked={form.self}
+                onChange={(event) =>
+                  setForm((prev) => ({ ...prev, self: event.target.checked }))
+                }
+              />
+              自認
+            </label>
+            <label htmlFor="stance-official">
+              <input
+                id="stance-official"
+                name="stance-official"
+                type="checkbox"
+                checked={form.official}
+                onChange={(event) =>
+                  setForm((prev) => ({
+                    ...prev,
+                    official: event.target.checked,
+                  }))
+                }
+              />
+              公認
+            </label>
+          </div>
+          {fieldError("stances") ? (
+            <span className="field-error">{fieldError("stances")}</span>
+          ) : null}
+        </fieldset>
 
         {form.industryId === "other" ? (
           <div className="field">

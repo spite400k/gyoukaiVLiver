@@ -2,6 +2,7 @@ import {
   getIndustries,
   getSeedVLivers,
   mergeCatalogVLivers,
+  normalizeVLiver,
 } from "@/lib/catalog";
 import { getSubmissionStore } from "@/lib/storage";
 import type { Industry, VLiver } from "@/lib/types";
@@ -14,7 +15,9 @@ export async function loadCatalog(): Promise<{
   const seed = getSeedVLivers();
   let approved: VLiver[] = [];
   try {
-    approved = await getSubmissionStore().listApprovedVLivers();
+    approved = (await getSubmissionStore().listApprovedVLivers()).map((item) =>
+      normalizeVLiver(item),
+    );
   } catch {
     // ストレージ未初期化時はシードのみで続行
     approved = [];

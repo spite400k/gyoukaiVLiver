@@ -333,6 +333,62 @@ select {
   color: var(--ink-muted);
 }
 
+.stance-pill-self {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.stance-pill-official {
+  background: #e8eef8;
+  color: #234066;
+  font-weight: 600;
+}
+
+.stance-pill-none {
+  background: rgba(16, 35, 44, 0.06);
+  color: var(--ink-muted);
+}
+
+.stance-official-panel {
+  border-color: rgba(35, 64, 102, 0.16);
+}
+
+.stance-fieldset {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  margin: 0;
+}
+
+.stance-fieldset legend {
+  padding: 0 0.3rem;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+}
+
+.stance-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.stance-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.stance-options input[type="checkbox"],
+.field .stance-options input[type="checkbox"] {
+  width: auto;
+  min-width: 1rem;
+  padding: 0;
+}
+
 .detail {
   margin-top: 1rem;
   display: grid;

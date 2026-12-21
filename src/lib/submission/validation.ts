@@ -1,4 +1,10 @@
-import { getIndustries, getVLivers } from "@/lib/catalog";
+import {
+  getIndustries,
+  getVLivers,
+  isAffiliationStance,
+  normalizeStances,
+} from "@/lib/catalog";
+import type { AffiliationStance } from "@/lib/types";
 import { FIELD_LIMITS } from "./limits";
 import type {
   SubmissionFormInput,
@@ -45,6 +51,51 @@ export function parseCollaborators(raw: string): string[] {
     .split(/[,、\n]/)
     .map((item) => item.trim())
     .filter(Boolean);
+}
+
+export function parseStances(value: unknown): AffiliationStance[] {
+  return normalizeStances(value);
+}
+
+function validateStances(
+  issues: ValidationIssue[],
+  value: unknown,
+  options?: { required?: boolean },
+): AffiliationStance[] {
+  const required = options?.required ?? false;
+  if (value === undefined || value === null) {
+    if (required) {
+      issues.push({
+        field: "stances",
+        message: "公認または自認を1つ以上選んでください。",
+      });
+    }
+    return [];
+  }
+  if (!Array.isArray(value)) {
+    issues.push({
+      field: "stances",
+      message: "公認・自認の形式が不正です。",
+    });
+    return [];
+  }
+  for (const item of value) {
+    if (typeof item !== "string" || !isAffiliationStance(item)) {
+      issues.push({
+        field: "stances",
+        message: "公認・自認以外の区分は指定できません。",
+      });
+      return [];
+    }
+  }
+  const stances = parseStances(value);
+  if (required && stances.length === 0) {
+    issues.push({
+      field: "stances",
+      message: "公認または自認を1つ以上選んでください。",
+    });
+  }
+  return stances;
 }
 
 export function knownHandles(): Set<string> {
@@ -104,6 +155,7 @@ export function validateSubmissionInput(
   const sourceUrl = input.sourceUrl?.trim() ?? "";
   const platformUrl = input.platformUrl?.trim() ?? "";
   const collaboratorsRaw = input.collaborators?.trim() ?? "";
+  const stances = validateStances(issues, input.stances, { required: true });
 
   if (!name) {
     issues.push({ field: "name", message: "名前は必須です。" });
@@ -213,6 +265,7 @@ export function validateSubmissionInput(
       summary,
       sourceUrl,
       platformUrl: platformUrl || undefined,
+      stances,
     },
   };
 }
@@ -314,6 +367,10 @@ export function validateSubmissionUpdate(
     } else {
       validateCollaboratorsList(issues, patch.collaborators);
     }
+  }
+
+  if (patch.stances !== undefined) {
+    validateStances(issues, patch.stances, { required: false });
   }
 
   if (patch.adminNote !== undefined && patch.adminNote !== null) {

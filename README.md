@@ -1,6 +1,6 @@
 # 業界Vライバー
 
-各業界で活動する Vライバー / VTuber を、業界マップと検索から探せるカタログサイト（MVP）です。
+業界を自認する Vライバー / VTuber を応援するためのカタログサイトです。自認を主軸にし、公認は別枠で探せます。
 
 ## 起動方法
 
@@ -29,6 +29,8 @@ npm run build
 - Vライバー（シード）: `data/vlivers.json`
 - ユーザー投稿（ローカル開発）: `.data/submissions.jsonl`（gitignore）
 - 公開ホストの投稿: Postgres（`cursor-app.json` + `migrations/`）
+
+各人の `stances` は `self`（自認）と `official`（公認）です。両方当てはまる場合は両方入れます。ゲーム業界には、ゲームの公認根拠がある人だけを入れます。
 
 `geo` フィールドは地理マップ拡張用です（MVP では `null`）。
 

@@ -18,7 +18,7 @@ export default function SubmitPage() {
         </p>
         <h1 className="page-title">掲載を提案する</h1>
         <p className="page-lead">
-          公開情報をもとにカタログへの追加を提案できます。投稿は審査後に反映されます。
+          公開情報をもとにカタログへの追加を提案できます。自認と公認の区分も記入し、投稿は審査後に反映されます。
         </p>
       </header>
       <SubmitForm industries={industries} />

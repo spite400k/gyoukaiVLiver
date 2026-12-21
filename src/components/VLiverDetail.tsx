@@ -2,6 +2,7 @@
 
 import { PLATFORM_LABELS } from "@/lib/catalog";
 import type { VLiver } from "@/lib/types";
+import { StanceBadges } from "./StanceBadges";
 
 type VLiverDetailProps = {
   vliver: VLiver;
@@ -15,6 +16,7 @@ export function VLiverDetail({ vliver, industryLabels }: VLiverDetailProps) {
         <h2>{vliver.name}</h2>
         {vliver.nameReading ? <p>{vliver.nameReading}</p> : null}
       </div>
+      <StanceBadges stances={vliver.stances} />
       <p>{vliver.summary}</p>
       <div className="meta-row">
         {industryLabels.map((label) => (

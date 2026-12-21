@@ -17,7 +17,7 @@
     {
       "id": "game",
       "name": "ゲーム",
-      "description": "ゲームタイトル・eスポーツ関連の発信",
+      "description": "ゲームタイトルやゲーム企業の公認に関わる発信",
       "parentId": null,
       "order": 3
     },

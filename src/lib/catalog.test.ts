@@ -25,6 +25,7 @@ describe("catalog seed", () => {
       expect.arrayContaining(["Liella!", "JAXA"]),
     );
     expect(clear?.geo).toBeNull();
+    expect(clear?.stances).toEqual(["self"]);
   });
 
   it("loads industry tree entries used by the map", () => {
@@ -91,6 +92,26 @@ describe("filterVLivers", () => {
     ).toBe(true);
   });
 
+  it("matches 自認 and 公認 labels in keyword search", () => {
+    const selfHits = filterVLivers(
+      vlivers,
+      { query: "自認", industryId: null, tag: null, platform: null },
+      industries,
+    );
+    const officialHits = filterVLivers(
+      vlivers,
+      { query: "公認", industryId: null, tag: null, platform: null },
+      industries,
+    );
+
+    expect(selfHits.some((item) => item.id === "clearusui")).toBe(true);
+    expect(selfHits.every((item) => item.stances.includes("self"))).toBe(true);
+    expect(officialHits.some((item) => item.id === "ibara-hiyori")).toBe(true);
+    expect(officialHits.every((item) => item.stances.includes("official"))).toBe(
+      true,
+    );
+  });
+
   it("returns empty when nothing matches", () => {
     const result = filterVLivers(
       vlivers,
@@ -132,5 +153,37 @@ describe("catalog helpers", () => {
         new Map(),
       ),
     ).toBe(true);
+  });
+});
+
+describe("affiliation stances", () => {
+  it("keeps both labels when a person is official and self-identified", () => {
+    const ao = getVLivers().find((item) => item.id === "sorano-ao");
+    expect(ao?.stances).toEqual(["self", "official"]);
+  });
+
+  it("does not treat game streaming or agency membership as game industry", () => {
+    const vlivers = getVLivers();
+    const formerGameIds = [
+      "sakura-miko",
+      "kaga-sumire",
+      "kaga-nazuna",
+      "kogara-toto",
+      "ichinose-uruha",
+      "shirakami-fubuki",
+      "nekomata-okayu",
+      "inugami-korone",
+      "yakumo-beni",
+      "ookami-mio",
+    ];
+
+    for (const id of formerGameIds) {
+      const vliver = vlivers.find((item) => item.id === id);
+      expect(vliver).toBeDefined();
+      expect(vliver?.industryIds.includes("game")).toBe(false);
+    }
+    expect(vlivers.some((item) => item.industryIds.includes("game"))).toBe(
+      false,
+    );
   });
 });

@@ -1,4 +1,5 @@
-import type { Platform, VLiver } from "@/lib/types";
+import { normalizeStances } from "@/lib/catalog";
+import type { AffiliationStance, Platform, VLiver } from "@/lib/types";
 import type { SubmissionRecord } from "./types";
 
 function slugifyHandle(handle: string): string {
@@ -32,6 +33,7 @@ export function submissionToVLiver(
     industryIds?: string[];
     tags?: string[];
     platforms?: Platform[];
+    stances?: AffiliationStance[];
     id?: string;
   },
 ): VLiver {
@@ -70,6 +72,7 @@ export function submissionToVLiver(
     platforms: overrides?.platforms ?? detectPlatforms(submission.platformUrl),
     summary: submission.summary,
     sources: [submission.sourceUrl],
+    stances: normalizeStances(overrides?.stances ?? submission.stances),
     geo: null,
   };
 }

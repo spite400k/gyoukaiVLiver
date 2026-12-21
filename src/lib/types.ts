@@ -15,6 +15,9 @@ export type Industry = {
 
 export type Platform = "x" | "youtube" | "twitch" | "other";
 
+/** 業界との関係。official=公認、self=自認。両方付与可。根拠不足なら空。 */
+export type AffiliationStance = "official" | "self";
+
 export type VLiver = {
   id: string;
   name: string;
@@ -28,6 +31,8 @@ export type VLiver = {
   summary: string;
   /** 公開情報の出典URL（任意）。 */
   sources?: string[];
+  /** 公認・自認。両方当てはまる場合は両方入れる。 */
+  stances: AffiliationStance[];
   /** 地理マップ拡張用。未対応時は null。 */
   geo: GeoPoint | null;
 };

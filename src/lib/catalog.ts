@@ -1,6 +1,7 @@
 import industriesSeed from "../../data/industries.json";
 import vliversSeed from "../../data/vlivers.json";
 import type {
+  AffiliationStance,
   CatalogFilters,
   Industry,
   IndustrySeed,
@@ -12,13 +13,64 @@ import type {
 const industriesData = industriesSeed as IndustrySeed;
 const vliversData = vliversSeed as VLiverSeed;
 
+const STANCE_ORDER: AffiliationStance[] = ["self", "official"];
+const VALID_STANCES = new Set<AffiliationStance>(STANCE_ORDER);
+
+export const STANCE_LABELS: Record<AffiliationStance, string> = {
+  self: "自認",
+  official: "公認",
+};
+
+export function normalizeStances(value: unknown): AffiliationStance[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  const unique = new Set<AffiliationStance>();
+  for (const item of value) {
+    if (item === "official" || item === "self") {
+      unique.add(item);
+    }
+  }
+  return STANCE_ORDER.filter((stance) => unique.has(stance));
+}
+
+export function normalizeVLiver(vliver: VLiver): VLiver {
+  return {
+    ...vliver,
+    industryIds: Array.isArray(vliver.industryIds) ? vliver.industryIds : [],
+    stances: normalizeStances(vliver.stances),
+  };
+}
+
+export function hasStance(
+  vliver: VLiver,
+  stance: AffiliationStance,
+): boolean {
+  return normalizeStances(vliver.stances).includes(stance);
+}
+
+export function vliversWithStance(
+  vlivers: VLiver[],
+  stance: AffiliationStance,
+): VLiver[] {
+  return vlivers.filter((vliver) => hasStance(vliver, stance));
+}
+
+export function stanceLabels(vliver: VLiver): string[] {
+  return normalizeStances(vliver.stances).map((stance) => STANCE_LABELS[stance]);
+}
+
+export function isAffiliationStance(value: string): value is AffiliationStance {
+  return VALID_STANCES.has(value as AffiliationStance);
+}
+
 export function getIndustries(): Industry[] {
   return [...industriesData.industries].sort((a, b) => a.order - b.order);
 }
 
 /** シード JSON のみ（テスト・バリデーション用） */
 export function getSeedVLivers(): VLiver[] {
-  return [...vliversData.vlivers];
+  return vliversData.vlivers.map((item) => normalizeVLiver(item));
 }
 
 /** 互換エイリアス。シードのみを返す。 */
@@ -45,7 +97,7 @@ export function mergeCatalogVLivers(
     }
     return true;
   });
-  return [...seed, ...extras];
+  return [...seed, ...extras].map((item) => normalizeVLiver(item));
 }
 
 export function getIndustryById(
@@ -130,6 +182,7 @@ export function matchesFilters(
     ...vliver.collaborators,
     ...vliver.industryIds.map((id) => industryNames.get(id) ?? id),
     ...vliver.platforms,
+    ...stanceLabels(vliver),
   ]
     .join(" ")
     .toLowerCase();
