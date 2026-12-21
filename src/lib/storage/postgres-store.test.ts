@@ -12,6 +12,7 @@ const sampleInput = {
   summary: "テスト用の説明",
   sourceUrl: "https://example.com/press",
   platformUrl: "https://www.youtube.com/@approve_me_now",
+  stances: ["official"] as ("official" | "self")[],
 };
 
 describe("PostgresSubmissionStore", () => {

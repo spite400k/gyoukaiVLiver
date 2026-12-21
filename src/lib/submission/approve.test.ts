@@ -18,6 +18,7 @@ function pending(partial: Partial<SubmissionRecord> = {}): SubmissionRecord {
     summary: "説明文",
     sourceUrl: "https://example.com/a",
     platformUrl: "https://twitch.tv/convert_handle",
+    stances: ["self"],
     ...partial,
   };
 }
@@ -34,6 +35,7 @@ describe("submissionToVLiver", () => {
       collaborators: ["チームA"],
       platforms: ["x", "twitch"],
       sources: ["https://example.com/a"],
+      stances: ["self"],
       geo: null,
     });
     expect(vliver.tags.length).toBeGreaterThan(0);
@@ -70,6 +72,7 @@ describe("mergeCatalogVLivers", () => {
         tags: ["seed"],
         platforms: ["x"],
         summary: "seed",
+        stances: ["self"],
         geo: null,
       },
     ];
@@ -84,6 +87,7 @@ describe("mergeCatalogVLivers", () => {
         tags: ["approved"],
         platforms: ["x"],
         summary: "approved",
+        stances: ["official"],
         geo: null,
       },
       {
@@ -96,6 +100,7 @@ describe("mergeCatalogVLivers", () => {
         tags: ["new"],
         platforms: ["x"],
         summary: "new",
+        stances: ["self", "official"],
         geo: null,
       },
     ];

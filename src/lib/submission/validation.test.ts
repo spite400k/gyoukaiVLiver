@@ -33,6 +33,7 @@ describe("validateSubmissionInput", () => {
     summary: "公開情報に基づく説明です。",
     sourceUrl: "https://example.com/source",
     platformUrl: "https://youtube.com/@uniq_test_hndl",
+    stances: ["self"],
   };
 
   it("accepts a valid payload", () => {
@@ -54,6 +55,7 @@ describe("validateSubmissionInput", () => {
       summary: "",
       sourceUrl: "not-url",
       platformUrl: "also-bad",
+      stances: [],
     });
     expect(result.ok).toBe(false);
     if (result.ok) return;
@@ -66,6 +68,7 @@ describe("validateSubmissionInput", () => {
         "summary",
         "sourceUrl",
         "platformUrl",
+        "stances",
       ]),
     );
   });
@@ -90,6 +93,16 @@ describe("validateSubmissionInput", () => {
     expect(result.issues.some((item) => item.field === "industryOther")).toBe(
       true,
     );
+  });
+
+  it("accepts both official and self stances", () => {
+    const result = validateSubmissionInput(
+      { ...base, stances: ["official", "self"] },
+      { existingHandles: new Set() },
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value.stances).toEqual(["self", "official"]);
   });
 
   it("rejects fields that exceed length limits", () => {

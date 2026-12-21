@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { Industry } from "@/lib/types";
+import { STANCE_LABELS } from "@/lib/catalog";
+import type { AffiliationStance, Industry } from "@/lib/types";
 import type { SubmissionRecord } from "@/lib/submission/types";
 
 type AdminPanelProps = {
@@ -116,6 +117,12 @@ export function AdminPanel({
           summary: String(data.get("summary") ?? ""),
           sourceUrl: String(data.get("sourceUrl") ?? ""),
           platformUrl: String(data.get("platformUrl") ?? "") || null,
+          stances: [
+            ...(data.get("stanceSelf") ? (["self"] as AffiliationStance[]) : []),
+            ...(data.get("stanceOfficial")
+              ? (["official"] as AffiliationStance[])
+              : []),
+          ],
           adminNote: String(data.get("adminNote") ?? "") || null,
         }),
       });
@@ -154,6 +161,12 @@ export function AdminPanel({
           body: JSON.stringify({
             industryIds:
               industryId && industryId !== "other" ? [industryId] : [],
+            stances: [
+              ...(data.get("stanceSelf") ? (["self"] as AffiliationStance[]) : []),
+              ...(data.get("stanceOfficial")
+                ? (["official"] as AffiliationStance[])
+                : []),
+            ],
             adminNote: String(data.get("adminNote") ?? "") || undefined,
           }),
         },
@@ -283,6 +296,11 @@ export function AdminPanel({
                   <strong>{item.name}</strong>
                   <span>@{item.xHandle}</span>
                   <span className="meta-pill">{STATUS_LABEL[item.status]}</span>
+                  <span>
+                    {(item.stances ?? [])
+                      .map((stance) => STANCE_LABELS[stance])
+                      .join("・") || "区分なし"}
+                  </span>
                 </button>
               </li>
             ))}
@@ -389,6 +407,29 @@ export function AdminPanel({
                   defaultValue={selected.platformUrl ?? ""}
                 />
               </div>
+              <fieldset className="field field-span stance-fieldset">
+                <legend>区分（複数可）</legend>
+                <div className="stance-options">
+                  <label htmlFor="edit-stance-self">
+                    <input
+                      id="edit-stance-self"
+                      name="stanceSelf"
+                      type="checkbox"
+                      defaultChecked={selected.stances.includes("self")}
+                    />
+                    {STANCE_LABELS.self}
+                  </label>
+                  <label htmlFor="edit-stance-official">
+                    <input
+                      id="edit-stance-official"
+                      name="stanceOfficial"
+                      type="checkbox"
+                      defaultChecked={selected.stances.includes("official")}
+                    />
+                    {STANCE_LABELS.official}
+                  </label>
+                </div>
+              </fieldset>
               <div className="field field-span">
                 <label htmlFor="edit-adminNote">管理メモ</label>
                 <textarea

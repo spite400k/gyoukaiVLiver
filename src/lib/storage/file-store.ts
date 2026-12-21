@@ -2,7 +2,12 @@ import { randomUUID } from "crypto";
 import { mkdir, readFile, writeFile } from "fs/promises";
 import path from "path";
 import type { VLiver } from "@/lib/types";
-import { extractXHandle, parseCollaborators } from "@/lib/submission/validation";
+import { normalizeStances } from "@/lib/catalog";
+import {
+  extractXHandle,
+  parseCollaborators,
+  parseStances,
+} from "@/lib/submission/validation";
 import type {
   SubmissionRecord,
   SubmissionStatus,
@@ -36,7 +41,13 @@ export class FileSubmissionStore implements SubmissionStore {
         .split("\n")
         .map((line) => line.trim())
         .filter(Boolean)
-        .map((line) => JSON.parse(line) as SubmissionRecord);
+        .map((line) => {
+          const record = JSON.parse(line) as SubmissionRecord;
+          return {
+            ...record,
+            stances: normalizeStances(record.stances),
+          };
+        });
     } catch (error) {
       const err = error as NodeJS.ErrnoException;
       if (err.code === "ENOENT") {
@@ -58,6 +69,7 @@ export class FileSubmissionStore implements SubmissionStore {
     const now = new Date().toISOString();
     const record: SubmissionRecord = {
       ...input,
+      stances: normalizeStances(input.stances),
       id: randomUUID(),
       createdAt: now,
       updatedAt: now,
@@ -133,6 +145,10 @@ export class FileSubmissionStore implements SubmissionStore {
           : patch.platformUrl !== undefined
             ? patch.platformUrl.trim() || undefined
             : current.platformUrl,
+      stances:
+        patch.stances !== undefined
+          ? parseStances(patch.stances)
+          : current.stances,
       adminNote:
         patch.adminNote === null
           ? undefined

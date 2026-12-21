@@ -1,4 +1,4 @@
-import type { Platform, VLiver } from "@/lib/types";
+import type { AffiliationStance, Platform, VLiver } from "@/lib/types";
 
 export type SubmissionStatus = "pending" | "approved" | "rejected";
 
@@ -12,6 +12,8 @@ export type SubmissionFormInput = {
   summary: string;
   sourceUrl: string;
   platformUrl?: string;
+  /** 公認・自認。少なくとも一方。 */
+  stances?: AffiliationStance[] | string[];
   /** ハニーポット。人間は空のまま。 */
   companyWebsite?: string;
 };
@@ -30,6 +32,7 @@ export type SubmissionRecord = {
   summary: string;
   sourceUrl: string;
   platformUrl?: string;
+  stances: AffiliationStance[];
   /** 承認時に生成したシード形式。approved のとき必須。 */
   approvedVLiver?: VLiver;
   /** 管理画面でのメモ（任意） */
@@ -45,6 +48,7 @@ export type SubmissionUpdateInput = {
   summary?: string;
   sourceUrl?: string;
   platformUrl?: string | null;
+  stances?: AffiliationStance[] | string[];
   adminNote?: string | null;
   /** 承認時に上書き可能なプラットフォーム配列 */
   platforms?: Platform[];

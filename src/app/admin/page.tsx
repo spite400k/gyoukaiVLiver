@@ -22,7 +22,7 @@ export default async function AdminPage() {
         </p>
         <h1 className="page-title">管理画面</h1>
         <p className="page-lead">
-          投稿の一覧・編集・承認 / 却下を行います。承認済みデータはカタログ一覧に反映されます。
+          投稿の一覧・編集・承認 / 却下を行います。公認・自認の区分も確認し、承認済みデータはカタログ一覧に反映されます。
         </p>
       </header>
       <AdminPanel

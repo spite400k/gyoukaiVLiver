@@ -7,6 +7,7 @@ type IndustryMapProps = {
   counts: Map<string, number>;
   selectedId: string | null;
   onSelect: (industryId: string | null) => void;
+  label?: string;
 };
 
 export function IndustryMap({
@@ -14,9 +15,10 @@ export function IndustryMap({
   counts,
   selectedId,
   onSelect,
+  label = "業界マップ",
 }: IndustryMapProps) {
   return (
-    <div className="industry-map" role="group" aria-label="業界マップ">
+    <div className="industry-map" role="group" aria-label={label}>
       {industries.map((industry) => {
         const pressed = selectedId === industry.id;
         return (

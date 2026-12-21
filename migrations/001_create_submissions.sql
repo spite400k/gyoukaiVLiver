@@ -12,6 +12,7 @@ create table if not exists submissions (
   summary text not null,
   source_url text not null,
   platform_url text,
+  stances jsonb not null default '[]'::jsonb,
   approved_vliver jsonb,
   admin_note text
 );

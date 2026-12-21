@@ -1,6 +1,11 @@
 import { randomUUID } from "crypto";
 import type { VLiver } from "@/lib/types";
-import { extractXHandle, parseCollaborators } from "@/lib/submission/validation";
+import { normalizeStances } from "@/lib/catalog";
+import {
+  extractXHandle,
+  parseCollaborators,
+  parseStances,
+} from "@/lib/submission/validation";
 import type {
   SubmissionRecord,
   SubmissionStatus,
@@ -20,6 +25,7 @@ export class MemorySubmissionStore implements SubmissionStore {
     const now = new Date().toISOString();
     const record: SubmissionRecord = {
       ...input,
+      stances: normalizeStances(input.stances),
       id: randomUUID(),
       createdAt: now,
       updatedAt: now,
@@ -33,11 +39,16 @@ export class MemorySubmissionStore implements SubmissionStore {
     const filtered = status
       ? this.records.filter((item) => item.status === status)
       : [...this.records];
-    return filtered.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    return filtered
+      .map((item) => ({ ...item, stances: normalizeStances(item.stances) }))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
 
   async getById(id: string): Promise<SubmissionRecord | null> {
-    return this.records.find((item) => item.id === id) ?? null;
+    const found = this.records.find((item) => item.id === id) ?? null;
+    return found
+      ? { ...found, stances: normalizeStances(found.stances) }
+      : null;
   }
 
   async update(
@@ -90,6 +101,10 @@ export class MemorySubmissionStore implements SubmissionStore {
           : patch.platformUrl !== undefined
             ? patch.platformUrl.trim() || undefined
             : current.platformUrl,
+      stances:
+        patch.stances !== undefined
+          ? parseStances(patch.stances)
+          : normalizeStances(current.stances),
       adminNote:
         patch.adminNote === null
           ? undefined

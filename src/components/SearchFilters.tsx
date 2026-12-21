@@ -32,7 +32,7 @@ export function SearchFilters({
           <input
             id="search-query"
             type="search"
-            placeholder="名前・業界・タグ・プラットフォーム"
+            placeholder="名前・業界・タグ・公認・自認"
             value={query}
             onChange={(event) => onQueryChange(event.target.value)}
           />

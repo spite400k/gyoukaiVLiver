@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getIndustries, getSeedVLivers } from "@/lib/catalog";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { submissionToVLiver } from "@/lib/submission/approve";
-import type { Platform } from "@/lib/types";
+import type { AffiliationStance, Platform } from "@/lib/types";
 import { getSubmissionStore } from "@/lib/storage";
 
 export const runtime = "nodejs";
@@ -15,6 +15,7 @@ type ApproveBody = {
   industryIds?: string[];
   tags?: string[];
   platforms?: Platform[];
+  stances?: AffiliationStance[];
   adminNote?: string;
 };
 
@@ -87,6 +88,7 @@ export async function POST(request: Request, context: RouteContext) {
       industryIds,
       tags: body.tags,
       platforms: body.platforms,
+      stances: body.stances ?? submission.stances,
     });
     const item = await store.setStatus(id, "approved", {
       approvedVLiver,

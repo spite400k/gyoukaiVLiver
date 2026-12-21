@@ -30,7 +30,10 @@
         "https://www.lovelive-anime.jp/news/01_5916.html",
         "https://clearusui.com/"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "self"
+      ]
     },
     {
       "id": "madoka-hoshimi",
@@ -57,7 +60,10 @@
         "https://www.atpress.ne.jp/news/431961",
         "https://x.com/Madoka_Hoshimi"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "self"
+      ]
     },
     {
       "id": "kizuna-ai",
@@ -83,7 +89,8 @@
         "https://kizunaai.com/news/others/1581/",
         "https://prtimes.jp/main/html/rd/p/000000051.000056735.html"
       ],
-      "geo": null
+      "geo": null,
+      "stances": []
     },
     {
       "id": "tokino-sora",
@@ -111,7 +118,10 @@
         "https://hololive.hololivepro.com/news/20220728-01-65/",
         "https://hololive.hololivepro.com/talents/tokino-sora/"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "self"
+      ]
     },
     {
       "id": "sakura-miko",
@@ -120,8 +130,7 @@
       "xHandle": "sakuramiko35",
       "xUrl": "https://x.com/sakuramiko35",
       "industryIds": [
-        "idol-anime",
-        "game"
+        "idol-anime"
       ],
       "collaborators": [
         "ホロライブ"
@@ -140,7 +149,8 @@
         "https://hololive.hololivepro.com/news/20220523-01-39/",
         "https://hololive.hololivepro.com/talents/sakuramiko/"
       ],
-      "geo": null
+      "geo": null,
+      "stances": []
     },
     {
       "id": "tojou-linca",
@@ -166,7 +176,10 @@
       "sources": [
         "https://prtimes.jp/main/html/rd/p/000000082.000038426.html"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "self"
+      ]
     },
     {
       "id": "kaga-sumire",
@@ -174,9 +187,7 @@
       "nameReading": "かが すみれ",
       "xHandle": "sumire_kaga",
       "xUrl": "https://x.com/sumire_kaga",
-      "industryIds": [
-        "game"
-      ],
+      "industryIds": [],
       "collaborators": [
         "ぶいすぽっ！"
       ],
@@ -195,7 +206,8 @@
         "https://vspo.jp/",
         "https://www.4gamer.net/games/999/G999905/20240801024/"
       ],
-      "geo": null
+      "geo": null,
+      "stances": []
     },
     {
       "id": "kaga-nazuna",
@@ -203,9 +215,7 @@
       "nameReading": "かが なずな",
       "xHandle": "nazuna_kaga",
       "xUrl": "https://x.com/nazuna_kaga",
-      "industryIds": [
-        "game"
-      ],
+      "industryIds": [],
       "collaborators": [
         "ぶいすぽっ！"
       ],
@@ -224,7 +234,8 @@
         "https://vspo.jp/",
         "https://www.4gamer.net/games/999/G999905/20240801024/"
       ],
-      "geo": null
+      "geo": null,
+      "stances": []
     },
     {
       "id": "kogara-toto",
@@ -232,9 +243,7 @@
       "nameReading": "こがら とと",
       "xHandle": "toto_kogara",
       "xUrl": "https://x.com/toto_kogara",
-      "industryIds": [
-        "game"
-      ],
+      "industryIds": [],
       "collaborators": [
         "ぶいすぽっ！"
       ],
@@ -251,7 +260,8 @@
       "sources": [
         "https://vspo.jp/"
       ],
-      "geo": null
+      "geo": null,
+      "stances": []
     },
     {
       "id": "ichinose-uruha",
@@ -259,9 +269,7 @@
       "nameReading": "いちのせ うるは",
       "xHandle": "uruha_ichinose",
       "xUrl": "https://x.com/uruha_ichinose",
-      "industryIds": [
-        "game"
-      ],
+      "industryIds": [],
       "collaborators": [
         "ぶいすぽっ！"
       ],
@@ -279,7 +287,8 @@
         "https://vspo.jp/",
         "https://store.vspo.jp/ja-cv/products/ichinoseuruha-ani6th"
       ],
-      "geo": null
+      "geo": null,
+      "stances": []
     },
     {
       "id": "shirakami-fubuki",
@@ -288,7 +297,6 @@
       "xHandle": "shirakamifubuki",
       "xUrl": "https://x.com/shirakamifubuki",
       "industryIds": [
-        "game",
         "idol-anime"
       ],
       "collaborators": [
@@ -309,7 +317,8 @@
         "https://hololive.hololivepro.com/talents/shirakami-fubuki/",
         "https://prtimes.jp/main/html/rd/p/000000009.000142368.html"
       ],
-      "geo": null
+      "geo": null,
+      "stances": []
     },
     {
       "id": "rohto-cocoro",
@@ -337,7 +346,10 @@
         "https://scrapbox.io/vtuber/%E6%A0%B9%E7%BE%BD%E6%B8%85%E3%82%B3%E3%82%B3%E3%83%AD",
         "https://vtuber-post.com/database/detail.php?id=UCnDZwUFMzqOBcF3bjRfZD-g"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "clarez",
@@ -366,7 +378,10 @@
         "https://www.honda.co.jp/ACCESS/press/2023/hac_topics2023022701.html",
         "https://prtimes.jp/main/html/rd/p/000000068.000075261.html"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "an-anap",
@@ -392,7 +407,10 @@
       "sources": [
         "https://mypage.atpress.ne.jp/smart/news/1513183"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "ibara-hiyori",
@@ -421,7 +439,10 @@
         "https://www.pref.ibaraki.jp/somu/hodo/hodo/pressrelease/hodohappyoushiryou/2203/documents/240930promotion.pdf",
         "https://www.pref.ibaraki.jp/bugai/koho/koho/pr/characters/hiyorin/ibarahiyori.html"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "iwate-sachiko",
@@ -449,7 +470,10 @@
         "https://www.pref.iwate.jp/kensei/seisaku/1011972/1026485/index.html",
         "http://kenta.edu.iwate-u.ac.jp/sachiko.pdf"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "nanaka",
@@ -477,7 +501,10 @@
         "https://www.pref.nara.lg.jp/n002/p151347.html",
         "https://www.pref.nara.lg.jp/documents/14280/240313vtuber.pdf"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "kasukabe-tsukushi",
@@ -505,7 +532,10 @@
         "https://www.pref.saitama.lg.jp/a0806/saitamavtuber.html",
         "https://group.kadokawa.co.jp/information/promotional_topics/article-11096.html"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "sorano-ao",
@@ -531,7 +561,11 @@
         "https://soranoao.hp.peraichi.com/",
         "https://prtimes.jp/main/html/rd/p/000000036.000058823.html"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official",
+        "self"
+      ]
     },
     {
       "id": "hanakoto-igusa",
@@ -557,7 +591,11 @@
         "https://www.daimaru.co.jp/tokyo/kochi/",
         "https://www.shimanto-kankou.com/news/tourists/vtuber%e8%8a%b1%e7%90%b4%e3%81%84%e3%81%90%e3%81%95%e3%81%a1%e3%82%83%e3%82%93%e3%81%a8%e3%81%ae%e3%82%b3%e3%83%a9%e3%83%9c%e4%bc%81%e7%94%bb%ef%bc%81%e3%80%8c%e8%8f%9c%e3%81%ae%e8%8a%b1%e3%81%be.html"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official",
+        "self"
+      ]
     },
     {
       "id": "nema-ui",
@@ -584,7 +622,11 @@
         "https://www.police.pref.okinawa.jp/docs/2019073100034/",
         "https://group.kadokawa.co.jp/information/promotional_topics/article-11096.html"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official",
+        "self"
+      ]
     },
     {
       "id": "minase-rika",
@@ -612,7 +654,10 @@
         "https://prtimes.jp/main/html/rd/p/000000007.000121427.html",
         "https://v-yobi.com/"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "self"
+      ]
     },
     {
       "id": "moroboshi-meguru",
@@ -640,7 +685,10 @@
         "https://www.moroboshi-meguru.jp/about",
         "https://www.gamabooks.jp/blog/2024/09/18/184024"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "self"
+      ]
     },
     {
       "id": "tokikaze-rin",
@@ -668,7 +716,10 @@
         "https://www.f-keirin.jp/article/177",
         "https://prtimes.jp/main/html/rd/p/000000081.000086211.html"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "suntory-nomu",
@@ -697,7 +748,10 @@
         "https://www.suntory.co.jp/enjoy/socialmedia/nomu/",
         "https://kyodonewsprwire.jp/release/201811300962"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "shiroan",
@@ -722,7 +776,10 @@
       "sources": [
         "https://gourmetpress.net/1045971/"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "okutsunomiya-aira",
@@ -751,7 +808,10 @@
         "https://www.enoshima-taxi.jp/kankou/illustrationcontest2025/",
         "https://www.showroom-live.com/event/enoshimataxi_pr19"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "tatsunomiya-mitsuki",
@@ -780,7 +840,10 @@
         "https://www.enoshima-taxi.jp/kankou/illustrationcontest2025/",
         "https://www.showroom-live.com/event/enoshimataxi_pr19"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "weatheroid-airi",
@@ -809,7 +872,10 @@
         "http://weathernews.jp/weatheroid/",
         "https://www.youtube.com/watch?v=npwPNMCpvRU"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "amanohare-hokaru",
@@ -838,7 +904,10 @@
         "https://prtimes.jp/main/html/rd/p/000000011.000115621.html",
         "https://unibirth.live/talent/amanohare-hokaru/"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "konohana-sakuya",
@@ -868,7 +937,10 @@
         "https://prtimes.jp/main/html/rd/p/000000002.000080308.html",
         "https://group.kadokawa.co.jp/information/promotional_topics/article-11096.html"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "arune-tina",
@@ -897,7 +969,10 @@
         "https://prtimes.jp/main/html/rd/p/000000009.000115621.html",
         "https://unibirth.live/talent/arune-tina/"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "tochimiya-ruriha",
@@ -926,7 +1001,10 @@
         "https://prtimes.jp/main/html/rd/p/000000012.000077069.html",
         "https://www.shimotsuke.co.jp/list/company/tochimiyaruriha"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "laplace-misa",
@@ -952,7 +1030,10 @@
       "sources": [
         "https://www.laplace.co.jp/vtuber-collab/"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "nema-ui-police",
@@ -978,7 +1059,10 @@
       "sources": [
         "https://www.police.pref.okinawa.jp/docs/2019073100034/"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "nekomata-okayu",
@@ -987,7 +1071,6 @@
       "xHandle": "nekomataokayu",
       "xUrl": "https://x.com/nekomataokayu",
       "industryIds": [
-        "game",
         "idol-anime"
       ],
       "collaborators": [
@@ -1007,7 +1090,8 @@
         "https://prtimes.jp/main/html/rd/p/000000047.000030268.html",
         "https://hololive.hololivepro.com/news/20220811-01-76/"
       ],
-      "geo": null
+      "geo": null,
+      "stances": []
     },
     {
       "id": "inugami-korone",
@@ -1016,7 +1100,6 @@
       "xHandle": "inugamikorone",
       "xUrl": "https://x.com/inugamikorone",
       "industryIds": [
-        "game",
         "idol-anime"
       ],
       "collaborators": [
@@ -1036,7 +1119,8 @@
         "https://hololive.hololivepro.com/news/20220811-01-76/",
         "https://prtimes.jp/main/html/rd/p/000000047.000030268.html"
       ],
-      "geo": null
+      "geo": null,
+      "stances": []
     },
     {
       "id": "yakumo-beni",
@@ -1044,9 +1128,7 @@
       "nameReading": "やくも べに",
       "xHandle": "beni_yakumo",
       "xUrl": "https://x.com/beni_yakumo",
-      "industryIds": [
-        "game"
-      ],
+      "industryIds": [],
       "collaborators": [
         "ぶいすぽっ！"
       ],
@@ -1065,7 +1147,8 @@
         "https://vspo.jp/",
         "https://www.youtube.com/watch?v=X5h-r16QnVo"
       ],
-      "geo": null
+      "geo": null,
+      "stances": []
     },
     {
       "id": "monokaki-henshu",
@@ -1092,7 +1175,10 @@
       "sources": [
         "https://prtimes.jp/main/html/rd/p/000000007.000115621.html"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "fukaya-eiichi",
@@ -1121,7 +1207,10 @@
         "https://www.city.fukaya.saitama.jp/soshiki/shibusawa/seisaku/tanto/19598.html",
         "https://www.fukkachan.com/info/73vtuber.html"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "ookami-mio",
@@ -1130,7 +1219,6 @@
       "xHandle": "ookamimio",
       "xUrl": "https://x.com/ookamimio",
       "industryIds": [
-        "game",
         "idol-anime"
       ],
       "collaborators": [
@@ -1150,7 +1238,8 @@
         "https://hololive.hololivepro.com/news/20220608-03-2/",
         "https://prtimes.jp/main/html/rd/p/000000011.000030268.html"
       ],
-      "geo": null
+      "geo": null,
+      "stances": []
     },
     {
       "id": "fuji-aoi",
@@ -1179,7 +1268,10 @@
         "https://www.s-pulse.co.jp/news/detail/42120",
         "https://prtimes.jp/main/html/rd/p/000000082.000018900.html"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "shukyu-yume",
@@ -1207,7 +1299,10 @@
         "https://www.fc-gifu.com/news_information/47686.html",
         "https://www.fc-gifu.com/fan/sns/"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "maiari-iyona",
@@ -1235,7 +1330,10 @@
       "sources": [
         "https://www.maidoarina.com/"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     },
     {
       "id": "maiari-ria",
@@ -1263,7 +1361,10 @@
       "sources": [
         "https://www.maidoarina.com/"
       ],
-      "geo": null
+      "geo": null,
+      "stances": [
+        "official"
+      ]
     }
   ]
 }

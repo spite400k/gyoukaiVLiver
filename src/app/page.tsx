@@ -13,14 +13,17 @@ export default async function HomePage() {
         <div className="hero-inner">
           <h1 className="brand">業界Vライバー</h1>
           <p className="hero-lead">
-            宇宙・アイドル・ゲーム・企業公式など、業界を軸にVライバーをマップ化して探せます。
+            業界を自認するVライバーを応援するためのカタログです。自認を先に見せ、公認は別枠で残せます。
           </p>
           <div className="hero-actions">
             <a className="button" href="#industry-map">
               業界マップを見る
             </a>
-            <a className="button button-ghost" href="#catalog">
+            <a className="button button-ghost" href="#search">
               検索する
+            </a>
+            <a className="button button-ghost" href="#official-catalog">
+              公認を見る
             </a>
             <Link className="button button-ghost" href="/submit">
               掲載を提案する
